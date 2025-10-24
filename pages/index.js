@@ -44,15 +44,27 @@ export default function Home() {
             <div className="hidden md:flex items-center gap-6 text-sm">
               <a href="#features" className="text-gray-300 hover:text-white transition-colors">Features</a>
               <a href="#examples" className="text-gray-300 hover:text-white transition-colors">Examples</a>
-              <a href="#pricing" className="text-gray-300 hover:text-white transition-colors">Pricing</a>
+              <button 
+                onClick={() => router.push('/builder-pro')}
+                className="px-3 py-1.5 bg-gradient-to-r from-cyan-500 to-purple-500 text-white rounded-lg font-medium text-sm hover:shadow-lg hover:shadow-cyan-500/20 transition-all flex items-center gap-1"
+              >
+                <FiZap className="w-3 h-3" />
+                Pro Version
+              </button>
             </div>
           </div>
           <div className="flex items-center gap-3">
-            <button className="px-4 py-2 text-sm text-gray-300 hover:text-white transition-colors">
-              Log in
+            <button 
+              onClick={() => router.push('/builder')}
+              className="px-4 py-2 text-sm text-gray-300 hover:text-white transition-colors"
+            >
+              Simple Builder
             </button>
-            <button className="px-4 py-2 text-sm bg-white text-gray-900 rounded-lg font-medium hover:bg-gray-100 transition-colors">
-              Get started
+            <button 
+              onClick={() => router.push('/builder-pro')}
+              className="px-4 py-2 text-sm bg-gradient-to-r from-cyan-500 to-purple-500 text-white rounded-lg font-medium hover:shadow-lg transition-all"
+            >
+              Launch Pro →
             </button>
           </div>
         </div>
@@ -89,10 +101,32 @@ export default function Home() {
             initial={{ opacity: 0, y: 20 }}
             animate={{ opacity: 1, y: 0 }}
             transition={{ delay: 0.2 }}
-            className="text-xl text-gray-400 mb-12 max-w-2xl mx-auto"
+            className="text-xl text-gray-400 mb-8 max-w-2xl mx-auto"
           >
-            Create apps and websites by chatting with AI
+            Create apps and websites by chatting with AI. Code + Images + Download. All FREE.
           </motion.p>
+          
+          {/* CTA Buttons */}
+          <motion.div
+            initial={{ opacity: 0, y: 20 }}
+            animate={{ opacity: 1, y: 0 }}
+            transition={{ delay: 0.25 }}
+            className="flex items-center justify-center gap-4 mb-12"
+          >
+            <button
+              onClick={() => router.push('/builder-pro')}
+              className="px-8 py-4 bg-gradient-to-r from-cyan-500 to-purple-500 text-white rounded-xl font-semibold text-lg hover:shadow-2xl hover:shadow-cyan-500/30 transition-all transform hover:scale-105 flex items-center gap-2"
+            >
+              <FiZap className="w-5 h-5" />
+              Try Pro Builder
+            </button>
+            <button
+              onClick={() => router.push('/builder')}
+              className="px-8 py-4 bg-gray-800 border border-gray-700 text-white rounded-xl font-semibold text-lg hover:bg-gray-750 transition-all"
+            >
+              Simple Version
+            </button>
+          </motion.div>
 
           {/* Large Prompt Input */}
           <motion.div
