@@ -13,14 +13,15 @@ DevIgnite AI is a **multi-AI powered full-stack application builder** that enabl
 ## Recent Changes (October 2024)
 
 ### Major Features Added
-1. **Lovable-Inspired Interface** - Beautiful, minimal landing page with centered hero and large prompt input
-2. **Multi-AI Orchestrator** - Combines multiple AI models for planning → generation → validation → execution
-3. **LangChain Integration** - Advanced chains for structured AI workflows
-4. **Simple Chat Interface** - Clean AI chat with live preview (no code editor complexity)
-5. **Navigation Flow** - Landing page → Builder page seamless experience
-6. **Deep Search API** - Multi-source web search (DuckDuckGo, Wikipedia, GitHub)
-7. **AI Automation Template** - n8n-style workflows with deep web search
-8. **Production-Ready Output** - Complete, working applications generated from prompts
+1. **Replit-Inspired Builder Interface** ⭐ NEW - Clean sidebar showing AI thinking process step-by-step
+2. **Real-time AI Progress Display** - Watch the AI work: Understanding → Planning → Generating → Styling → Finalizing
+3. **Stunning Neon/Cyberpunk Styling** - All generated apps feature glowing effects, dark gradients, vibrant colors
+4. **Multi-AI Orchestrator** - Combines multiple AI models for planning → generation → validation → execution
+5. **LangChain Integration** - Advanced chains for structured AI workflows
+6. **Simple Chat Interface** - Clean AI chat with live preview (no code editor complexity)
+7. **Navigation Flow** - Landing page → Builder page seamless experience
+8. **Deep Search API** - Multi-source web search (DuckDuckGo, Wikipedia, GitHub)
+9. **Production-Ready Output** - Complete, working applications generated from prompts
 
 ## User Preferences
 
@@ -45,7 +46,7 @@ DevIgnite AI is a **multi-AI powered full-stack application builder** that enabl
 - **Sandpack** - Live React preview in browser
 - **React Icons** - Icon library (Fi icons)
 
-**UI Components** (Lovable-Inspired):
+**UI Components** (Replit-Inspired):
 - **Landing Page**:
   - Navigation bar with logo, menu items, login/get started buttons
   - Hero section with animated badge and gradient heading
@@ -53,13 +54,18 @@ DevIgnite AI is a **multi-AI powered full-stack application builder** that enabl
   - Quick example prompts
   - Features section with 3 cards
   - Footer
-- **Builder Page**:
-  - Simple top bar with back button
-  - Split view: Chat (left) + Preview (right)
-  - AI chat bubbles with status indicators
-  - Prompt input at bottom
-  - Clean, minimal design
-- `PreviewPane.js` - Sandpack preview for live app rendering
+- **Builder Page** ⭐ NEW REPLIT-STYLE:
+  - Top bar with back button and project name
+  - **Left Sidebar (320px)**: AI Progress panel showing real-time steps
+    - Step-by-step progress display
+    - Active step highlighting with cyan glow
+    - Completed steps with green checkmarks
+    - Error states with red indicators
+    - Example prompts at bottom
+  - **Right Panel**: Live preview with Replit-style browser chrome
+  - **Bottom Input Bar**: Full-width prompt input with gradient generate button
+  - Dark theme matching Replit aesthetic
+- `PreviewPane.js` - Sandpack preview with Replit-style browser chrome
 
 ### Backend Architecture
 
