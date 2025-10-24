@@ -14,7 +14,8 @@ export default function Home() {
     setLoading(true)
     
     try {
-      const response = await fetch('/api/generate-fullstack', {
+      // Use quick generate API for fast results
+      const response = await fetch('/api/generate', {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
         body: JSON.stringify({ prompt })
@@ -22,13 +23,27 @@ export default function Home() {
       
       const data = await response.json()
       
-      if (data.success && data.project) {
-        // Store project data and navigate to builder
-        sessionStorage.setItem('generatedProject', JSON.stringify(data.project))
+      if (data.code) {
+        // Create a simple project structure and navigate to builder
+        const project = {
+          name: 'Generated App',
+          files: [
+            {
+              path: 'App.js',
+              content: data.code,
+              type: 'jsx'
+            }
+          ],
+          dependencies: {}
+        }
+        sessionStorage.setItem('generatedProject', JSON.stringify(project))
         router.push('/builder')
+      } else if (data.error) {
+        alert(data.error + '\n\n' + (data.message || ''))
       }
     } catch (error) {
       console.error('Generation error:', error)
+      alert('Failed to generate. Please try again.')
     } finally {
       setLoading(false)
     }
