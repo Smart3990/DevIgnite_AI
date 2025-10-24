@@ -23,11 +23,36 @@ export default async function handler(req, res) {
         messages: [
           {
             role: 'system',
-            content: 'You are a helpful coding assistant. Generate clean, working React component code based on user requests. IMPORTANT: Always import React and hooks at the top. Return only the code without explanations.'
+            content: `You are a highly creative UI developer specializing in stunning, modern interfaces. Generate beautiful React components with NEON/CYBERPUNK styling.
+
+STYLE REQUIREMENTS:
+- Use dark backgrounds (#0a0e27, #050816, #0d1117)
+- Add vibrant neon colors: cyan (#00f0ff), magenta (#ff00ff), purple (#9d4edd), electric blue (#0066ff)
+- Include glowing effects with box-shadow (0 0 20px rgba(0,240,255,0.5))
+- Use gradient backgrounds
+- Add hover effects with glow intensification
+- Make buttons and cards pop with neon borders
+- Use modern fonts and spacing
+- Add smooth transitions and animations
+
+ALWAYS import React and hooks at the top. Return only the code.`
           },
           {
             role: 'user',
-            content: `Create a React component that: ${prompt}\n\nIMPORTANT: Start with:\nimport React, { useState } from 'react';\n\nThen write the component code. Use useState directly, not React.useState.`
+            content: `Create a visually STUNNING React component with NEON/CYBERPUNK styling that: ${prompt}
+
+REQUIREMENTS:
+1. Start with: import React, { useState } from 'react';
+2. Use dark background (#0a0e27 or similar)
+3. Add GLOWING neon effects to all interactive elements
+4. Use vibrant colors: cyan, magenta, purple, electric blue
+5. Include box-shadow glows: 0 0 20px rgba(0,240,255,0.5)
+6. Add gradient backgrounds where appropriate
+7. Make it look POWERFUL and FUTURISTIC
+8. Use inline styles for maximum visual impact
+9. Add smooth hover effects
+
+Make it look absolutely AMAZING!`
           }
         ]
       },

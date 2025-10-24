@@ -71,7 +71,7 @@ export default function PreviewPane({ code }) {
       </div>
 
       {/* Sandpack Preview Only */}
-      <div className="flex-1 overflow-hidden bg-white" key={refreshKey}>
+      <div className="flex-1 overflow-hidden" style={{ background: 'linear-gradient(135deg, #0a0e27 0%, #050816 100%)' }} key={refreshKey}>
         <SandpackProvider
           template="react"
           files={{

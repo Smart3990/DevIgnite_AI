@@ -39,74 +39,142 @@ export default function Builder() {
       sessionStorage.removeItem('generatedProject')
     } else if (router.query.demo) {
       // Show demo example
-      const demoCode = `export default function App() {
-  const [count, setCount] = React.useState(0);
+      const demoCode = `import React, { useState } from 'react';
+
+export default function App() {
+  const [count, setCount] = useState(0);
 
   return (
-    <div style={{ padding: '40px', fontFamily: 'sans-serif', textAlign: 'center' }}>
-      <h1 style={{ color: '#0ea5e9', marginBottom: '30px' }}>
-        DevIgnite AI Demo
-      </h1>
-      <div style={{ 
-        background: 'linear-gradient(135deg, #667eea 0%, #764ba2 100%)',
-        padding: '40px',
-        borderRadius: '20px',
-        boxShadow: '0 20px 60px rgba(0,0,0,0.3)'
-      }}>
-        <h2 style={{ color: 'white', marginBottom: '20px', fontSize: '48px' }}>
-          {count}
-        </h2>
-        <div style={{ display: 'flex', gap: '10px', justifyContent: 'center' }}>
-          <button 
-            onClick={() => setCount(count + 1)}
-            style={{
-              background: 'white',
-              color: '#667eea',
-              border: 'none',
-              padding: '15px 30px',
-              borderRadius: '10px',
-              fontSize: '18px',
-              fontWeight: 'bold',
-              cursor: 'pointer'
-            }}
-          >
-            Increment
-          </button>
-          <button 
-            onClick={() => setCount(0)}
-            style={{
-              background: 'rgba(255,255,255,0.2)',
-              color: 'white',
-              border: '2px solid white',
-              padding: '15px 30px',
-              borderRadius: '10px',
-              fontSize: '18px',
-              fontWeight: 'bold',
-              cursor: 'pointer'
-            }}
-          >
-            Reset
-          </button>
-          <button 
-            onClick={() => setCount(count - 1)}
-            style={{
-              background: 'white',
-              color: '#764ba2',
-              border: 'none',
-              padding: '15px 30px',
-              borderRadius: '10px',
-              fontSize: '18px',
-              fontWeight: 'bold',
-              cursor: 'pointer'
-            }}
-          >
-            Decrement
-          </button>
+    <div style={{ 
+      minHeight: '100vh',
+      background: 'linear-gradient(135deg, #0a0e27 0%, #050816 100%)',
+      padding: '60px 20px',
+      fontFamily: 'system-ui, -apple-system, sans-serif',
+      display: 'flex',
+      alignItems: 'center',
+      justifyContent: 'center'
+    }}>
+      <div style={{ maxWidth: '600px', width: '100%' }}>
+        <h1 style={{ 
+          fontSize: '48px',
+          fontWeight: 'bold',
+          textAlign: 'center',
+          marginBottom: '20px',
+          background: 'linear-gradient(135deg, #00f0ff, #ff00ff)',
+          WebkitBackgroundClip: 'text',
+          WebkitTextFillColor: 'transparent',
+          backgroundClip: 'text'
+        }}>
+          DevIgnite AI
+        </h1>
+        <p style={{ 
+          textAlign: 'center', 
+          color: '#00f0ff', 
+          marginBottom: '40px',
+          fontSize: '14px',
+          textTransform: 'uppercase',
+          letterSpacing: '2px'
+        }}>
+          Neon Counter Demo
+        </p>
+        
+        <div style={{ 
+          background: 'rgba(13, 17, 23, 0.8)',
+          backdropFilter: 'blur(10px)',
+          border: '2px solid rgba(0,240,255,0.3)',
+          borderRadius: '24px',
+          padding: '50px',
+          boxShadow: '0 0 40px rgba(0,240,255,0.2), inset 0 0 30px rgba(0,240,255,0.05)',
+          textAlign: 'center'
+        }}>
+          <div style={{
+            fontSize: '96px',
+            fontWeight: 'bold',
+            color: '#00f0ff',
+            marginBottom: '40px',
+            textShadow: '0 0 30px rgba(0,240,255,0.8), 0 0 60px rgba(0,240,255,0.4)',
+            letterSpacing: '-2px'
+          }}>
+            {count}
+          </div>
+          
+          <div style={{ display: 'flex', gap: '15px', justifyContent: 'center', flexWrap: 'wrap' }}>
+            <button 
+              onClick={() => setCount(count + 1)}
+              onMouseEnter={(e) => e.target.style.boxShadow = '0 0 30px rgba(0,240,255,0.8), 0 0 60px rgba(0,240,255,0.4)'}
+              onMouseLeave={(e) => e.target.style.boxShadow = '0 0 20px rgba(0,240,255,0.5)'}
+              style={{
+                background: 'linear-gradient(135deg, rgba(0,240,255,0.1), rgba(0,240,255,0.2))',
+                border: '2px solid #00f0ff',
+                borderRadius: '12px',
+                padding: '14px 32px',
+                color: '#00f0ff',
+                fontSize: '16px',
+                fontWeight: 'bold',
+                cursor: 'pointer',
+                boxShadow: '0 0 20px rgba(0,240,255,0.5)',
+                transition: 'all 0.3s ease',
+                textTransform: 'uppercase',
+                letterSpacing: '1px'
+              }}
+            >
+              + Add
+            </button>
+            <button 
+              onClick={() => setCount(0)}
+              onMouseEnter={(e) => e.target.style.boxShadow = '0 0 30px rgba(255,0,255,0.8), 0 0 60px rgba(255,0,255,0.4)'}
+              onMouseLeave={(e) => e.target.style.boxShadow = '0 0 20px rgba(255,0,255,0.5)'}
+              style={{
+                background: 'linear-gradient(135deg, rgba(255,0,255,0.1), rgba(255,0,255,0.2))',
+                border: '2px solid #ff00ff',
+                borderRadius: '12px',
+                padding: '14px 32px',
+                color: '#ff00ff',
+                fontSize: '16px',
+                fontWeight: 'bold',
+                cursor: 'pointer',
+                boxShadow: '0 0 20px rgba(255,0,255,0.5)',
+                transition: 'all 0.3s ease',
+                textTransform: 'uppercase',
+                letterSpacing: '1px'
+              }}
+            >
+              Reset
+            </button>
+            <button 
+              onClick={() => setCount(count - 1)}
+              onMouseEnter={(e) => e.target.style.boxShadow = '0 0 30px rgba(157,78,221,0.8), 0 0 60px rgba(157,78,221,0.4)'}
+              onMouseLeave={(e) => e.target.style.boxShadow = '0 0 20px rgba(157,78,221,0.5)'}
+              style={{
+                background: 'linear-gradient(135deg, rgba(157,78,221,0.1), rgba(157,78,221,0.2))',
+                border: '2px solid #9d4edd',
+                borderRadius: '12px',
+                padding: '14px 32px',
+                color: '#9d4edd',
+                fontSize: '16px',
+                fontWeight: 'bold',
+                cursor: 'pointer',
+                boxShadow: '0 0 20px rgba(157,78,221,0.5)',
+                transition: 'all 0.3s ease',
+                textTransform: 'uppercase',
+                letterSpacing: '1px'
+              }}
+            >
+              - Sub
+            </button>
+          </div>
         </div>
+        
+        <p style={{ 
+          marginTop: '30px', 
+          color: 'rgba(255,255,255,0.4)',
+          textAlign: 'center',
+          fontSize: '14px',
+          fontStyle: 'italic'
+        }}>
+          Powered by AI • Styled with Neon
+        </p>
       </div>
-      <p style={{ marginTop: '30px', color: '#64748b' }}>
-        This is a demo counter app generated by DevIgnite AI
-      </p>
     </div>
   );
 }`
