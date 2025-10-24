@@ -3,6 +3,8 @@ import dynamic from 'next/dynamic'
 import { motion, AnimatePresence } from 'framer-motion'
 import { useRouter } from 'next/router'
 import { FiSend, FiLoader, FiCheck, FiClock, FiCode, FiArrowLeft, FiZap, FiCpu, FiLayers, FiMonitor, FiImage, FiVideo, FiFolder, FiDownload, FiSettings } from 'react-icons/fi'
+import AnimatedBackground from '../components/AnimatedBackground'
+import ThemeToggle from '../components/ThemeToggle'
 
 const PreviewPane = dynamic(() => import('../components/PreviewPane'), { ssr: false })
 const CodeEditor = dynamic(() => import('../components/CodeEditor'), { ssr: false })
@@ -248,9 +250,15 @@ export default function App() {
   ]
 
   return (
-    <div className="h-screen bg-replit-bg flex flex-col">
+    <div className="h-screen bg-replit-bg flex flex-col relative overflow-hidden">
+      {/* Animated Background */}
+      <AnimatedBackground />
+      
+      {/* Theme Toggle */}
+      <ThemeToggle />
+      
       {/* Top Bar */}
-      <div className="bg-replit-sidebar border-b border-replit-border flex items-center justify-between px-4 py-3">
+      <div className="bg-replit-sidebar border-b border-replit-border flex items-center justify-between px-4 py-3 relative z-10">
         <div className="flex items-center gap-3">
           <button
             onClick={() => router.push('/')}
@@ -290,7 +298,7 @@ export default function App() {
       </div>
 
       {/* Main Content */}
-      <div className="flex-1 flex overflow-hidden">
+      <div className="flex-1 flex overflow-hidden relative z-10">
         {/* Left Sidebar - AI Progress */}
         <div className="w-80 bg-replit-sidebar border-r border-replit-border flex flex-col">
           <div className="p-4 border-b border-replit-border">

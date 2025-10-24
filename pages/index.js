@@ -2,6 +2,8 @@ import { useState } from 'react'
 import { useRouter } from 'next/router'
 import { motion } from 'framer-motion'
 import { FiPaperclip, FiGlobe, FiSend, FiMic, FiCode, FiZap, FiLayers } from 'react-icons/fi'
+import AnimatedBackground from '../components/AnimatedBackground'
+import ThemeToggle from '../components/ThemeToggle'
 
 export default function Home() {
   const [prompt, setPrompt] = useState('')
@@ -30,9 +32,15 @@ export default function Home() {
   }
 
   return (
-    <div className="min-h-screen bg-gradient-to-b from-gray-900 via-gray-900 to-black text-white">
+    <div className="min-h-screen bg-gradient-to-b from-gray-900 via-gray-900 to-black text-white relative overflow-hidden">
+      {/* Animated Background */}
+      <AnimatedBackground />
+      
+      {/* Theme Toggle */}
+      <ThemeToggle />
+      
       {/* Navigation Bar */}
-      <nav className="fixed top-0 left-0 right-0 z-50 bg-gray-900 bg-opacity-80 backdrop-blur-lg border-b border-gray-800">
+      <nav className="fixed top-0 left-0 right-0 z-50 bg-gray-900 bg-opacity-80 backdrop-blur-lg border-b border-gray-800 relative">
         <div className="max-w-7xl mx-auto px-6 h-16 flex items-center justify-between">
           <div className="flex items-center gap-8">
             <div className="flex items-center gap-2">

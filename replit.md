@@ -13,10 +13,12 @@ DevIgnite AI is a **multi-AI powered full-stack application builder** that enabl
 ## Recent Changes (October 2025)
 
 ### Latest Updates (October 2025)
-1. **AI Video/Animation Tab** ⭐ NEW - Free AI image generation for scenes + links to free video services
-2. **Full AI Automation** ⭐ NEW - Complete workflow automation: AI analyzes prompts, breaks into steps, executes code + images automatically
-3. **6-Tab Interface** - Preview, Code, Images, Video, Automation, Files - complete IDE experience
-4. **All Features 100% Functional** - Using only top free AI services (OpenRouter, Pollinations.ai)
+1. **Animated Color Waves Background** ⭐ NEWEST - Beautiful flowing gradients (cyan/purple/pink/blue) animating across interface
+2. **Dark/Light Mode Toggle** ⭐ NEWEST - Smooth theme switching with persistent preferences
+3. **AI Video/Animation Tab** ⭐ NEW - Free AI image generation for scenes + links to free video services
+4. **Full AI Automation** ⭐ NEW - Complete workflow automation: AI analyzes prompts, breaks into steps, executes code + images automatically
+5. **6-Tab Interface** - Preview, Code, Images, Video, Automation, Files - complete IDE experience
+6. **All Features 100% Functional** - Using only top free AI services (OpenRouter, Pollinations.ai)
 
 ### Major Features Added
 1. **Replit-Inspired Builder Interface** ⭐ NEW - Clean sidebar showing AI thinking process step-by-step

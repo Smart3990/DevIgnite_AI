@@ -1,0 +1,92 @@
+/* Theme Variables */
+:root {
+  --bg-primary: #0f172a;
+  --bg-secondary: #1e293b;
+  --text-primary: #f1f5f9;
+  --text-secondary: #94a3b8;
+  --border-color: #334155;
+  --accent-cyan: #06b6d4;
+  --accent-purple: #a855f7;
+  --accent-pink: #ec4899;
+}
+
+/* Light Mode Overrides */
+:root:not(.dark) {
+  --bg-primary: #ffffff;
+  --bg-secondary: #f8fafc;
+  --text-primary: #0f172a;
+  --text-secondary: #475569;
+  --border-color: #e2e8f0;
+}
+
+/* Apply theme variables to Replit color classes */
+.dark .bg-replit-bg {
+  background-color: var(--bg-primary) !important;
+}
+
+.dark .bg-replit-sidebar {
+  background-color: var(--bg-secondary) !important;
+}
+
+.dark .text-replit-text {
+  color: var(--text-primary) !important;
+}
+
+.dark .text-replit-text-dim {
+  color: var(--text-secondary) !important;
+}
+
+.dark .border-replit-border {
+  border-color: var(--border-color) !important;
+}
+
+/* Light mode specific styles */
+:not(.dark) .bg-replit-bg {
+  background-color: #ffffff !important;
+}
+
+:not(.dark) .bg-replit-sidebar {
+  background-color: #f8fafc !important;
+}
+
+:not(.dark) .text-replit-text {
+  color: #0f172a !important;
+}
+
+:not(.dark) .text-replit-text-dim {
+  color: #64748b !important;
+}
+
+:not(.dark) .border-replit-border {
+  border-color: #e2e8f0 !important;
+}
+
+/* Smooth theme transitions */
+* {
+  transition: background-color 0.3s ease, color 0.3s ease, border-color 0.3s ease;
+}
+
+/* Preserve no transition for animations and loaders */
+.animate-spin,
+[class*="animate-"],
+canvas {
+  transition: none !important;
+}
+
+/* Light mode gradient adjustments */
+:not(.dark) .bg-gradient-to-r.from-cyan-400 {
+  --tw-gradient-from: #22d3ee !important;
+}
+
+:not(.dark) .bg-gradient-to-r.to-purple-500 {
+  --tw-gradient-to: #a855f7 !important;
+}
+
+/* Light mode Monaco editor */
+:not(.dark) .monaco-editor {
+  background-color: #ffffff !important;
+}
+
+:not(.dark) .monaco-editor .margin {
+  background-color: #f8fafc !important;
+}
