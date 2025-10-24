@@ -14,8 +14,20 @@ export default function Builder() {
   const [generatedCode, setGeneratedCode] = useState('')
   const [projectName, setProjectName] = useState('my-project')
 
-  // Load project from sessionStorage if it exists, or show demo
+  // Auto-generate when coming from landing page
   useEffect(() => {
+    const generatingProject = sessionStorage.getItem('generatingProject')
+    if (generatingProject) {
+      const project = JSON.parse(generatingProject)
+      sessionStorage.removeItem('generatingProject')
+      // Auto-start generation
+      setPrompt(project.prompt)
+      setTimeout(() => {
+        handleGenerate()
+      }, 500)
+      return
+    }
+
     const storedProject = sessionStorage.getItem('generatedProject')
     if (storedProject) {
       const project = JSON.parse(storedProject)
@@ -114,6 +126,20 @@ export default function Builder() {
     }])
   }
 
+  const updateLastMessage = (content, status = 'loading') => {
+    setMessages(prev => {
+      const newMessages = [...prev]
+      if (newMessages.length > 0) {
+        newMessages[newMessages.length - 1] = {
+          ...newMessages[newMessages.length - 1],
+          content,
+          status
+        }
+      }
+      return newMessages
+    })
+  }
+
   const handleGenerate = async () => {
     if (!prompt.trim()) return
     
@@ -122,11 +148,22 @@ export default function Builder() {
     addMessage(userPrompt, 'user')
     setLoading(true)
     
-    // Add AI thinking message
-    addMessage('Generating your project...', 'ai', 'loading')
+    // Add initial AI message
+    addMessage('Starting generation...', 'ai', 'loading')
     
     try {
-      const response = await fetch('/api/generate-fullstack', {
+      // Step 1: Understanding request
+      updateLastMessage('🤔 Understanding your request...', 'loading')
+      await new Promise(resolve => setTimeout(resolve, 800))
+      
+      // Step 2: Designing app
+      updateLastMessage('🎨 Designing the app structure...', 'loading')
+      await new Promise(resolve => setTimeout(resolve, 600))
+      
+      // Step 3: Generating code
+      updateLastMessage('⚡ Generating React code with AI...', 'loading')
+      
+      const response = await fetch('/api/generate', {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
         body: JSON.stringify({ prompt: userPrompt })
@@ -134,51 +171,33 @@ export default function Builder() {
       
       const data = await response.json()
       
-      if (data.success && data.project) {
-        // Update last message to success
-        setMessages(prev => {
-          const newMessages = [...prev]
-          newMessages[newMessages.length - 1] = {
-            ...newMessages[newMessages.length - 1],
-            status: 'success',
-            content: `✨ Generated ${data.project.files.length} files successfully!`
-          }
-          return newMessages
-        })
+      if (data.code) {
+        // Step 4: Finalizing
+        updateLastMessage('✨ Finalizing your app...', 'loading')
+        await new Promise(resolve => setTimeout(resolve, 400))
+        
+        // Success!
+        updateLastMessage('✅ Your app is ready!', 'success')
         
         // Set the generated code for preview
-        const mainFile = data.project.files.find(f => f.path === 'App.js') || data.project.files[0]
-        setGeneratedCode(mainFile.content)
-        setProjectName(data.project.name.toLowerCase().replace(/\s+/g, '-'))
+        setGeneratedCode(data.code)
+        setProjectName('generated-app')
         
-        // Add file details
+        // Add success message
         addMessage(
-          `Created: ${data.project.files.map(f => f.path).join(', ')}`,
+          'App generated successfully! Check the preview on the right →',
           'ai',
           'info'
         )
-      } else {
-        setMessages(prev => {
-          const newMessages = [...prev]
-          newMessages[newMessages.length - 1] = {
-            ...newMessages[newMessages.length - 1],
-            status: 'error',
-            content: data.error || 'Failed to generate project. Please try again.'
-          }
-          return newMessages
-        })
+      } else if (data.error) {
+        updateLastMessage(`❌ ${data.error}`, 'error')
+        if (data.message) {
+          addMessage(data.message, 'ai', 'info')
+        }
       }
     } catch (error) {
       console.error('Generation error:', error)
-      setMessages(prev => {
-        const newMessages = [...prev]
-        newMessages[newMessages.length - 1] = {
-          ...newMessages[newMessages.length - 1],
-          status: 'error',
-          content: 'An error occurred. Please try again.'
-        }
-        return newMessages
-      })
+      updateLastMessage('❌ An error occurred. Please try again.', 'error')
     } finally {
       setLoading(false)
     }

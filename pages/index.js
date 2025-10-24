@@ -14,37 +14,17 @@ export default function Home() {
     setLoading(true)
     
     try {
-      // Use quick generate API for fast results
-      const response = await fetch('/api/generate', {
-        method: 'POST',
-        headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify({ prompt })
-      })
-      
-      const data = await response.json()
-      
-      if (data.code) {
-        // Create a simple project structure and navigate to builder
-        const project = {
-          name: 'Generated App',
-          files: [
-            {
-              path: 'App.js',
-              content: data.code,
-              type: 'jsx'
-            }
-          ],
-          dependencies: {}
-        }
-        sessionStorage.setItem('generatedProject', JSON.stringify(project))
-        router.push('/builder')
-      } else if (data.error) {
-        alert(data.error + '\n\n' + (data.message || ''))
+      // Navigate to builder immediately to show progress
+      const project = {
+        name: 'Generating...',
+        files: [],
+        generating: true,
+        prompt: prompt
       }
+      sessionStorage.setItem('generatingProject', JSON.stringify(project))
+      router.push('/builder')
     } catch (error) {
-      console.error('Generation error:', error)
-      alert('Failed to generate. Please try again.')
-    } finally {
+      console.error('Navigation error:', error)
       setLoading(false)
     }
   }
