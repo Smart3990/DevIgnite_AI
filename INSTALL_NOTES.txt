@@ -1,0 +1,27 @@
+INSTALL NOTES:
+1) Upload this folder to Replit or unzip locally.
+2) Create a .env.local or set Replit Secrets:
+   - NEXT_PUBLIC_SUPABASE_URL
+   - NEXT_PUBLIC_SUPABASE_ANON_KEY
+   - OPENROUTER_API_KEY
+   - FLOWISE_URL (optional)
+3) Run:
+   npm install
+   npm run dev
+4) Visit / and /builder
+5) For Supabase: create 'projects' table:
+   create extension if not exists "pgcrypto";
+   create table projects (
+     id uuid primary key default gen_random_uuid(),
+     name text,
+     owner_id uuid,
+     code text,
+     created_at timestamptz default now()
+   );
+
+REPLIT NOTES:
+- This project is configured to run on port 5000 (required for Replit)
+- Environment variables are set in Replit Secrets
+- Package versions have been updated to compatible versions:
+  * @codesandbox/sandpack-react@^2.13.0 (compatible with React 18)
+  * tailwindcss@^3.4.0 (latest stable version)
