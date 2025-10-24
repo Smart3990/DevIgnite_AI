@@ -75,9 +75,15 @@ export default function PreviewPane({ code }) {
         <SandpackProvider
           template="react"
           files={{
-            '/App.js': code,
+            '/App.js': {
+              code: code.includes('import') ? code : `import React, { useState } from 'react';\n\n${code}`
+            }
           }}
           theme="light"
+          options={{
+            autorun: true,
+            autoReload: true
+          }}
         >
           <SandpackLayout>
             <SandpackPreview

@@ -23,11 +23,11 @@ export default async function handler(req, res) {
         messages: [
           {
             role: 'system',
-            content: 'You are a helpful coding assistant. Generate clean, working React component code based on user requests. Return only the code without explanations.'
+            content: 'You are a helpful coding assistant. Generate clean, working React component code based on user requests. IMPORTANT: Always import React and hooks at the top. Return only the code without explanations.'
           },
           {
             role: 'user',
-            content: `Create a React component that: ${prompt}\n\nReturn only the component code starting with "export default function App()"`
+            content: `Create a React component that: ${prompt}\n\nIMPORTANT: Start with:\nimport React, { useState } from 'react';\n\nThen write the component code. Use useState directly, not React.useState.`
           }
         ]
       },
