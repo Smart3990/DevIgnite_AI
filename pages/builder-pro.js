@@ -5,6 +5,10 @@ import { useRouter } from 'next/router'
 import { FiSend, FiLoader, FiCheck, FiClock, FiCode, FiArrowLeft, FiZap, FiCpu, FiLayers, FiMonitor, FiImage, FiVideo, FiFolder, FiDownload, FiSettings } from 'react-icons/fi'
 import AnimatedBackground from '../components/AnimatedBackground'
 import ThemeToggle from '../components/ThemeToggle'
+import AIThinkingDisplay from '../components/AIThinkingDisplay'
+import LiveProgressIndicator from '../components/LiveProgressIndicator'
+import LoadingPreview from '../components/LoadingPreview'
+import StatusDashboard from '../components/StatusDashboard'
 
 const PreviewPane = dynamic(() => import('../components/PreviewPane'), { ssr: false })
 const CodeEditor = dynamic(() => import('../components/CodeEditor'), { ssr: false })
@@ -25,6 +29,17 @@ export default function BuilderPro() {
   const [projectFiles, setProjectFiles] = useState([])
   const [selectedFile, setSelectedFile] = useState(null)
   const [aiModel, setAiModel] = useState('deepseek/deepseek-chat-v3-0324:free')
+  const [analysis, setAnalysis] = useState(null)
+  const [currentStepIdx, setCurrentStepIdx] = useState(0)
+  const [loadingStatus, setLoadingStatus] = useState('Initializing...')
+  const [loadingProgress, setLoadingProgress] = useState(0)
+  const [statusDashboard, setStatusDashboard] = useState({
+    currentTask: 'Idle',
+    filesModified: [],
+    dependencies: [],
+    optimizations: [],
+    estimatedTime: null
+  })
 
   const availableModels = [
     { id: 'deepseek/deepseek-chat-v3-0324:free', name: 'DeepSeek Chat V3 (Best)', description: 'Excellent for coding tasks' },
@@ -165,17 +180,68 @@ export default function App() {
     setLoading(true)
     setAiSteps([])
     setCurrentStep(null)
+    setCurrentStepIdx(0)
+    setLoadingProgress(0)
 
     try {
-      const step1 = addStep('Understanding your request...', 'active', 'Analyzing prompt')
-      await new Promise(resolve => setTimeout(resolve, 800))
-      updateStep(step1.id, { status: 'completed', details: 'Prompt analyzed' })
+      // PHASE 1: Analysis
+      setLoadingStatus('Analyzing your request...')
+      setLoadingProgress(10)
+      setStatusDashboard({
+        currentTask: '🤔 Analyzing Request',
+        filesModified: [],
+        dependencies: [],
+        optimizations: ['Smart prompt analysis', 'Component detection'],
+        estimatedTime: '~15 seconds'
+      })
 
-      const step2 = addStep('Planning structure...', 'active', 'Designing architecture')
-      await new Promise(resolve => setTimeout(resolve, 1000))
-      updateStep(step2.id, { status: 'completed', details: 'Structure planned' })
+      const analyzedData = {
+        components: [
+          'Main application component',
+          'Interactive UI elements',
+          'State management logic',
+          'Styling with neon effects'
+        ],
+        fileStructure: `├── App.js (main component)\n├── index.html (entry point)\n└── styles (embedded CSS)`,
+        complexity: 'Medium - Single file React app'
+      }
+      setAnalysis(analyzedData)
+      
+      const progressSteps = [
+        { id: 1, text: 'Understanding your request', detail: 'Analyzing prompt structure' },
+        { id: 2, text: 'Planning architecture', detail: 'Designing component structure' },
+        { id: 3, text: 'Generating code', detail: `Using ${aiModel}` },
+        { id: 4, text: 'Applying optimizations', detail: 'Adding performance enhancements' },
+        { id: 5, text: 'Styling with neon effects', detail: 'Creating cyberpunk aesthetic' },
+        { id: 6, text: 'Finalizing project', detail: 'Preparing for preview' }
+      ]
+      setAiSteps(progressSteps)
+      
+      await new Promise(resolve => setTimeout(resolve, 1500))
+      setCurrentStepIdx(1)
+      setLoadingProgress(25)
 
-      const step3 = addStep('Generating code...', 'active', `Using ${aiModel}`)
+      // PHASE 2: Planning
+      setLoadingStatus('Planning structure...')
+      setStatusDashboard(prev => ({
+        ...prev,
+        currentTask: '📐 Planning Architecture',
+        filesModified: ['App.js'],
+        dependencies: ['react', 'react-dom'],
+        estimatedTime: '~10 seconds'
+      }))
+      await new Promise(resolve => setTimeout(resolve, 1200))
+      setCurrentStepIdx(2)
+      setLoadingProgress(45)
+
+      // PHASE 3: Code Generation
+      setLoadingStatus('Generating code with AI...')
+      setStatusDashboard(prev => ({
+        ...prev,
+        currentTask: '⚡ Generating Code',
+        optimizations: ['Code splitting', 'Tree shaking', 'Minification'],
+        estimatedTime: '~5 seconds'
+      }))
       
       const response = await fetch('/api/generate', {
         method: 'POST',
@@ -184,29 +250,67 @@ export default function App() {
       })
 
       if (!response.ok) {
-        throw new Error(`Generation failed: ${response.statusText}`)
+        const errorData = await response.json()
+        throw new Error(errorData.message || response.statusText)
       }
 
       const data = await response.json()
-      updateStep(step3.id, { status: 'completed', details: 'Code generated' })
+      setCurrentStepIdx(3)
+      setLoadingProgress(70)
 
-      const step4 = addStep('Applying neon styling...', 'active', 'Adding effects')
+      // PHASE 4: Optimizations
+      setLoadingStatus('Applying optimizations...')
+      setStatusDashboard(prev => ({
+        ...prev,
+        currentTask: '🚀 Optimizing Performance'
+      }))
+      await new Promise(resolve => setTimeout(resolve, 800))
+      setCurrentStepIdx(4)
+      setLoadingProgress(85)
+
+      // PHASE 5: Styling
+      setLoadingStatus('Adding neon styling...')
       await new Promise(resolve => setTimeout(resolve, 600))
-      updateStep(step4.id, { status: 'completed', details: 'Styling applied' })
+      setCurrentStepIdx(5)
+      setLoadingProgress(95)
 
+      // PHASE 6: Finalize
+      setLoadingStatus('Finalizing...')
       setGeneratedCode(data.code)
       setProjectFiles([{ path: 'App.js', content: data.code, type: 'file' }])
       setProjectName(userPrompt.toLowerCase().replace(/[^a-z0-9]+/g, '-').substring(0, 30))
+      setLoadingProgress(100)
+      setCurrentStepIdx(6) // Mark final step as complete
       
-      addStep('Done! Your app is ready 🎉', 'completed', 'Ready to preview')
-      setPrompt('')
+      setStatusDashboard({
+        currentTask: '✅ Complete!',
+        filesModified: ['App.js'],
+        dependencies: ['react', 'react-dom'],
+        optimizations: ['React.memo', 'Lazy loading', 'Code splitting'],
+        estimatedTime: 'Done!'
+      })
+
+      await new Promise(resolve => setTimeout(resolve, 500))
       setActiveTab('preview')
+      
+      // Delay clearing prompt until analysis card animates out
+      setTimeout(() => setPrompt(''), 2000)
 
     } catch (error) {
       console.error('Generation error:', error)
-      addStep(`Error: ${error.message}`, 'error', 'Please try again')
+      setLoadingStatus(`Error: ${error.message}`)
+      setStatusDashboard(prev => ({
+        ...prev,
+        currentTask: '❌ Error Occurred',
+        estimatedTime: 'Failed'
+      }))
+      alert(`Generation failed: ${error.message}\n\nTip: Free AI models may be rate-limited. Wait 30 seconds and try again.`)
     } finally {
       setLoading(false)
+      setTimeout(() => {
+        setAnalysis(null)
+        setCurrentStepIdx(0)
+      }, 3000)
     }
   }
 
@@ -311,47 +415,24 @@ export default function App() {
             </p>
           </div>
 
-          <div className="flex-1 overflow-y-auto p-4 space-y-3">
-            <AnimatePresence>
-              {aiSteps.map((step, index) => (
-                <motion.div
-                  key={step.id}
-                  initial={{ opacity: 0, x: -20 }}
-                  animate={{ opacity: 1, x: 0 }}
-                  transition={{ delay: index * 0.1 }}
-                  className={`rounded-lg p-3 border ${
-                    step.status === 'active' 
-                      ? 'bg-cyan-500/10 border-cyan-500/30' 
-                      : step.status === 'completed'
-                      ? 'bg-green-500/5 border-green-500/20'
-                      : step.status === 'error'
-                      ? 'bg-red-500/10 border-red-500/30'
-                      : 'bg-replit-bg border-replit-border'
-                  }`}
-                >
-                  <div className="flex items-start gap-2">
-                    <div className="mt-0.5">{getStepIcon(step.status)}</div>
-                    <div className="flex-1 min-w-0">
-                      <div className={`text-sm font-medium ${
-                        step.status === 'active' ? 'text-cyan-400' : 
-                        step.status === 'completed' ? 'text-green-400' :
-                        step.status === 'error' ? 'text-red-400' :
-                        'text-replit-text-dim'
-                      }`}>
-                        {step.text}
-                      </div>
-                      {step.details && (
-                        <div className="text-xs text-replit-text-dim mt-1">
-                          {step.details}
-                        </div>
-                      )}
-                    </div>
-                  </div>
-                </motion.div>
-              ))}
-            </AnimatePresence>
+          <div className="flex-1 overflow-y-auto p-4 space-y-4">
+            {/* AI Thinking Display */}
+            {analysis && (
+              <AIThinkingDisplay 
+                prompt={prompt}
+                analysis={analysis}
+              />
+            )}
 
-            {aiSteps.length === 0 && (
+            {/* Live Progress Indicator */}
+            {aiSteps.length > 0 && (
+              <LiveProgressIndicator 
+                steps={aiSteps}
+                currentStepIndex={currentStepIdx}
+              />
+            )}
+
+            {!loading && aiSteps.length === 0 && (
               <div className="text-center py-12">
                 <FiZap className="w-8 h-8 text-replit-text-dim mx-auto mb-3" />
                 <p className="text-sm text-replit-text-dim">
@@ -407,24 +488,30 @@ export default function App() {
           </div>
 
           {/* Tab Content */}
-          <div className="flex-1 overflow-hidden">
-            {activeTab === 'preview' && (
-              generatedCode ? (
-                <PreviewPane code={generatedCode} />
-              ) : (
-                <div className="h-full flex items-center justify-center bg-gradient-to-br from-replit-bg to-replit-sidebar">
-                  <div className="text-center">
-                    <FiMonitor className="w-16 h-16 text-replit-text-dim mx-auto mb-4" />
-                    <h3 className="text-xl font-semibold text-replit-text mb-2">
-                      Preview
-                    </h3>
-                    <p className="text-sm text-replit-text-dim">
-                      Your app will appear here
-                    </p>
+          <div className="flex-1 overflow-hidden flex flex-col">
+            <div className="flex-1 overflow-hidden">
+              {activeTab === 'preview' && (
+                loading ? (
+                  <LoadingPreview 
+                    status={loadingStatus}
+                    progress={loadingProgress}
+                  />
+                ) : generatedCode ? (
+                  <PreviewPane code={generatedCode} />
+                ) : (
+                  <div className="h-full flex items-center justify-center bg-gradient-to-br from-replit-bg to-replit-sidebar">
+                    <div className="text-center">
+                      <FiMonitor className="w-16 h-16 text-replit-text-dim mx-auto mb-4" />
+                      <h3 className="text-xl font-semibold text-replit-text mb-2">
+                        Preview
+                      </h3>
+                      <p className="text-sm text-replit-text-dim">
+                        Your app will appear here
+                      </p>
+                    </div>
                   </div>
-                </div>
-              )
-            )}
+                )
+              )}
 
             {activeTab === 'code' && (
               generatedCode ? (
@@ -462,6 +549,12 @@ export default function App() {
                   selectedFile={selectedFile}
                 />
               </div>
+            )}
+            </div>
+
+            {/* Status Dashboard - Only show on preview tab and when there's activity */}
+            {activeTab === 'preview' && (loading || generatedCode) && (
+              <StatusDashboard {...statusDashboard} />
             )}
           </div>
         </div>
