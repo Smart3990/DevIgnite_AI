@@ -209,10 +209,10 @@ Complete Project with Dependencies
 - `NEXT_PUBLIC_SUPABASE_ANON_KEY` - Supabase anon key
 - `OPENROUTER_API_KEY` - FREE OpenRouter API key (sign up at openrouter.ai)
 
-**FREE AI Models Used**:
-- **Planning**: `google/gemini-flash-1.5` on OpenRouter (100% FREE)
-- **Code Generation**: `meta-llama/llama-3.2-3b-instruct:free` on OpenRouter (100% FREE)
-- **Validation**: `google/gemini-flash-1.5-8b` on OpenRouter (100% FREE)
+**FREE AI Models Used** (Updated October 2025):
+- **Planning**: `deepseek/deepseek-chat-v3-0324:free` on OpenRouter (100% FREE)
+- **Code Generation**: `meta-llama/llama-3.3-70b-instruct:free` on OpenRouter (100% FREE)
+- **Validation**: `qwen/qwq-32b:free` on OpenRouter (100% FREE)
 
 **Note**: OpenRouter account is FREE to create, and all models used are FREE - no payment ever required!
 
