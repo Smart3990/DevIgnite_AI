@@ -5,7 +5,7 @@ export default async function handler(req, res) {
     return res.status(405).json({ error: 'Method not allowed' })
   }
 
-  const { prompt } = req.body
+  const { prompt, model = 'qwen/qwq-32b:free' } = req.body
   const apiKey = process.env.OPENROUTER_API_KEY
 
   if (!apiKey) {
@@ -19,7 +19,7 @@ export default async function handler(req, res) {
     const response = await axios.post(
       'https://openrouter.ai/api/v1/chat/completions',
       {
-        model: 'qwen/qwq-32b:free',
+        model: model,
         messages: [
           {
             role: 'system',
