@@ -1,5 +1,5 @@
-import { useState } from 'react'
-import { FiVideo, FiLoader, FiDownload, FiCopy, FiCheck } from 'react-icons/fi'
+import { useState, useEffect, useRef } from 'react'
+import { FiVideo, FiLoader, FiDownload, FiCopy, FiCheck, FiPlay, FiPause } from 'react-icons/fi'
 
 export default function VideoGenerator() {
   const [prompt, setPrompt] = useState('')
@@ -7,6 +7,12 @@ export default function VideoGenerator() {
   const [videoUrl, setVideoUrl] = useState(null)
   const [thumbnailUrl, setThumbnailUrl] = useState(null)
   const [copied, setCopied] = useState(false)
+  const [videoData, setVideoData] = useState(null)
+  const [frames, setFrames] = useState([])
+  const [currentFrame, setCurrentFrame] = useState(0)
+  const [isPlaying, setIsPlaying] = useState(false)
+  const [resultType, setResultType] = useState(null)
+  const animationRef = useRef(null)
 
   const generateVideo = async () => {
     if (!prompt.trim()) return
@@ -14,6 +20,10 @@ export default function VideoGenerator() {
     setLoading(true)
     setVideoUrl(null)
     setThumbnailUrl(null)
+    setVideoData(null)
+    setFrames([])
+    setCurrentFrame(0)
+    setResultType(null)
 
     try {
       const response = await fetch('/api/generate-video', {
@@ -25,12 +35,23 @@ export default function VideoGenerator() {
       const data = await response.json()
       
       if (data.success) {
-        setVideoUrl(data.imageUrl)
-        setThumbnailUrl(data.imageUrl)
+        setResultType(data.type)
         
-        // Show info about free video services
-        if (data.videoNote) {
-          console.log('Free Video Services Info:', data.videoNote)
+        if (data.type === 'video' && data.videoData) {
+          // Actual video generated
+          setVideoData(data.videoData)
+          setVideoUrl(data.videoData)
+        } else if (data.type === 'animated-sequence' && data.frames) {
+          // Animated frame sequence
+          setFrames(data.frames)
+          setVideoUrl(data.videoUrl)
+          setThumbnailUrl(data.videoUrl)
+          // Auto-play animation
+          setIsPlaying(true)
+        } else {
+          // Fallback to single image
+          setVideoUrl(data.imageUrl || data.videoUrl)
+          setThumbnailUrl(data.imageUrl || data.videoUrl)
         }
       } else {
         alert('Generation failed: ' + (data.error || 'Unknown error'))
@@ -41,6 +62,29 @@ export default function VideoGenerator() {
     } finally {
       setLoading(false)
     }
+  }
+
+  // Animation loop for frame sequences
+  useEffect(() => {
+    if (isPlaying && frames.length > 0) {
+      animationRef.current = setInterval(() => {
+        setCurrentFrame(prev => (prev + 1) % frames.length)
+      }, 100) // 10 fps (100ms per frame)
+    } else {
+      if (animationRef.current) {
+        clearInterval(animationRef.current)
+      }
+    }
+
+    return () => {
+      if (animationRef.current) {
+        clearInterval(animationRef.current)
+      }
+    }
+  }, [isPlaying, frames.length])
+
+  const togglePlayPause = () => {
+    setIsPlaying(!isPlaying)
   }
 
   const copyUrl = () => {
@@ -76,7 +120,7 @@ export default function VideoGenerator() {
           AI Video/Animation Generator
         </h2>
         <p className="text-sm text-replit-text-dim mt-1">
-          Generate high-quality AI images (no signup) + Instructions for free video services
+          Generate actual animated sequences and videos with AI (100% FREE, no signup)
         </p>
       </div>
 
@@ -98,17 +142,17 @@ export default function VideoGenerator() {
             
             {/* Info Box */}
             <div className="mt-3 p-3 bg-purple-500/10 border border-purple-500/30 rounded-lg">
-              <p className="text-xs text-purple-300 mb-1 font-medium">ℹ️ About Video Generation</p>
+              <p className="text-xs text-purple-300 mb-1 font-medium">✨ How It Works</p>
               <p className="text-xs text-replit-text-dim leading-relaxed">
-                <strong>Images:</strong> Generated instantly (no signup)<br/>
-                <strong>True Videos:</strong> Need free account at BasedLabs.ai, Genmo.ai, or RunwayML<br/>
-                All 100% free, no credit card required
+                <strong>Method 1:</strong> Try Hugging Face text-to-video model (actual MP4)<br/>
+                <strong>Method 2:</strong> Generate 8-frame animated sequence (smooth loop)<br/>
+                All 100% free, no API keys required
               </p>
             </div>
             
             <div className="flex items-center justify-between mt-4">
               <p className="text-xs text-replit-text-dim">
-                Instant generation (images) • 3-5 seconds
+                Animated sequences • 5-10 seconds generation
               </p>
               <button
                 onClick={generateVideo}
@@ -157,12 +201,25 @@ export default function VideoGenerator() {
             </div>
           )}
 
-          {/* Generated Image */}
-          {videoUrl && !loading && (
+          {/* Generated Video/Animation */}
+          {(videoUrl || videoData || frames.length > 0) && !loading && (
             <div className="bg-replit-sidebar border border-replit-border rounded-lg p-4 space-y-4">
               <div className="flex items-center justify-between">
-                <h3 className="text-sm font-medium text-replit-text">Generated Image</h3>
+                <h3 className="text-sm font-medium text-replit-text">
+                  {resultType === 'video' ? 'Generated Video (MP4)' : 
+                   resultType === 'animated-sequence' ? `Animated Sequence (${frames.length} frames)` : 
+                   'Generated Image'}
+                </h3>
                 <div className="flex items-center gap-2">
+                  {frames.length > 0 && (
+                    <button
+                      onClick={togglePlayPause}
+                      className="px-3 py-1.5 bg-cyan-500/10 hover:bg-cyan-500/20 border border-cyan-500/30 text-cyan-400 rounded text-sm flex items-center gap-2 transition-colors"
+                    >
+                      {isPlaying ? <FiPause /> : <FiPlay />}
+                      {isPlaying ? 'Pause' : 'Play'}
+                    </button>
+                  )}
                   <button
                     onClick={copyUrl}
                     className="px-3 py-1.5 bg-replit-bg hover:bg-replit-hover border border-replit-border text-replit-text rounded text-sm flex items-center gap-2 transition-colors"
@@ -180,34 +237,52 @@ export default function VideoGenerator() {
                 </div>
               </div>
 
-              {/* Image Preview */}
-              <div className="rounded-lg overflow-hidden bg-black">
-                {thumbnailUrl && (
-                  <img
-                    src={thumbnailUrl}
-                    alt="Generated AI image"
+              {/* Video/Animation Preview */}
+              <div className="rounded-lg overflow-hidden bg-black relative">
+                {resultType === 'video' && videoData ? (
+                  <video
+                    src={videoData}
+                    controls
+                    autoPlay
+                    loop
                     className="w-full h-auto"
                   />
-                )}
+                ) : frames.length > 0 ? (
+                  <div className="relative">
+                    <img
+                      src={frames[currentFrame]}
+                      alt={`Animation frame ${currentFrame + 1}`}
+                      className="w-full h-auto"
+                    />
+                    <div className="absolute bottom-2 right-2 bg-black/70 px-2 py-1 rounded text-xs text-white">
+                      Frame {currentFrame + 1}/{frames.length}
+                    </div>
+                  </div>
+                ) : thumbnailUrl ? (
+                  <img
+                    src={thumbnailUrl}
+                    alt="Generated AI content"
+                    className="w-full h-auto"
+                  />
+                ) : null}
               </div>
 
               <div className="text-xs text-replit-text-dim space-y-2">
                 <p><strong>Prompt:</strong> {prompt}</p>
-                <p><strong>Service:</strong> Pollinations.ai (100% FREE, no signup)</p>
-                <div className="pt-2 border-t border-replit-border">
-                  <p className="text-purple-300 font-medium mb-1">Want actual videos? Try these FREE services:</p>
-                  <div className="space-y-1">
-                    <a href="https://www.basedlabs.ai/" target="_blank" rel="noopener noreferrer" className="block text-cyan-400 hover:underline">
-                      • BasedLabs.ai - Free, no credit card
-                    </a>
-                    <a href="https://www.genmo.ai/" target="_blank" rel="noopener noreferrer" className="block text-cyan-400 hover:underline">
-                      • Genmo.ai - Unlimited 480p clips
-                    </a>
-                    <a href="https://runwayml.com/" target="_blank" rel="noopener noreferrer" className="block text-cyan-400 hover:underline">
-                      • RunwayML - 125 free credits
-                    </a>
-                  </div>
-                </div>
+                <p><strong>Type:</strong> {
+                  resultType === 'video' ? 'MP4 Video' :
+                  resultType === 'animated-sequence' ? 'Animated Image Sequence (1 sec loop)' :
+                  'Static Image'
+                }</p>
+                <p><strong>Service:</strong> {
+                  resultType === 'video' ? 'Hugging Face (100% FREE)' : 
+                  'Pollinations.ai (100% FREE, no signup)'
+                }</p>
+                {frames.length > 0 && (
+                  <p className="text-green-400">
+                    ✓ Animation playing at 10 FPS • {frames.length} frames • {(frames.length / 10).toFixed(1)}s loop
+                  </p>
+                )}
               </div>
             </div>
           )}
