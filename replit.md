@@ -13,16 +13,14 @@ DevIgnite AI is a **multi-AI powered full-stack application builder** that enabl
 ## Recent Changes (October 2024)
 
 ### Major Features Added
-1. **Multi-AI Orchestrator** - Combines multiple AI models for planning → generation → validation → execution
-2. **LangChain Integration** - Advanced chains for structured AI workflows
-3. **Template System** - Pre-built templates (fullstack, CV, landing page) with agentic automation
-4. **File Explorer** - Tree view for multi-file project navigation
-5. **Console Panel** - Real-time logging like Replit
-6. **Progress Tracker** - Visual progress for multi-step AI generation
-7. **Export Functionality** - Download projects as JSON
-8. **98% Replit-Identical UI** - Exact Replit interface with colors, layout, and styling
-9. **AI Automation Template** - n8n-style workflows with deep web search
-10. **Deep Search API** - Multi-source web search (DuckDuckGo, Wikipedia, GitHub)
+1. **Lovable-Inspired Interface** - Beautiful, minimal landing page with centered hero and large prompt input
+2. **Multi-AI Orchestrator** - Combines multiple AI models for planning → generation → validation → execution
+3. **LangChain Integration** - Advanced chains for structured AI workflows
+4. **Simple Chat Interface** - Clean AI chat with live preview (no code editor complexity)
+5. **Navigation Flow** - Landing page → Builder page seamless experience
+6. **Deep Search API** - Multi-source web search (DuckDuckGo, Wikipedia, GitHub)
+7. **AI Automation Template** - n8n-style workflows with deep web search
+8. **Production-Ready Output** - Complete, working applications generated from prompts
 
 ## User Preferences
 
@@ -37,8 +35,8 @@ DevIgnite AI is a **multi-AI powered full-stack application builder** that enabl
 **Framework: Next.js 14 (Pages Router)**
 - Server-side rendering, API routes, optimal developer experience
 - **Key Pages**:
-  - `/` - Landing page
-  - `/builder` - Main IDE interface (Replit-style) with file explorer, editor, preview, console
+  - `/` - Lovable-inspired landing page with hero section and large prompt input
+  - `/builder` - Simple chat interface with AI messages and live preview
 
 **UI Components**:
 - **TailwindCSS** - Neon-themed styling (cyan, purple, blue gradients)
@@ -47,16 +45,21 @@ DevIgnite AI is a **multi-AI powered full-stack application builder** that enabl
 - **Sandpack** - Live React preview in browser
 - **React Icons** - Icon library (Fi icons)
 
-**UI Components** (98% Replit-Identical):
-- **Exact Replit Colors**: Dark blue/gray theme (#0E1525, #1C2333, #242B3D)
-- **Top Toolbar**: Project name input, Templates button, green Run button
-- **File Sidebar**: Compact file tree with "FILES" header
-- **Tab System**: Multiple file tabs with close buttons
-- **Split View**: Editor on left, live preview on right
-- **Console Panel**: Bottom terminal with monospace font
-- **AI Prompt Bar**: Bottom input bar for code generation
-- `CodeEditor.js` - Monaco editor wrapper
-- `PreviewPane.js` - Sandpack preview with browser chrome
+**UI Components** (Lovable-Inspired):
+- **Landing Page**:
+  - Navigation bar with logo, menu items, login/get started buttons
+  - Hero section with animated badge and gradient heading
+  - Large centered prompt input with Attach/Public/Mic/Send buttons
+  - Quick example prompts
+  - Features section with 3 cards
+  - Footer
+- **Builder Page**:
+  - Simple top bar with back button
+  - Split view: Chat (left) + Preview (right)
+  - AI chat bubbles with status indicators
+  - Prompt input at bottom
+  - Clean, minimal design
+- `PreviewPane.js` - Sandpack preview for live app rendering
 
 ### Backend Architecture
 
