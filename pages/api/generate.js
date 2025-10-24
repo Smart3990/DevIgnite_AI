@@ -5,7 +5,7 @@ export default async function handler(req, res) {
     return res.status(405).json({ error: 'Method not allowed' })
   }
 
-  const { prompt, model = 'qwen/qwq-32b:free' } = req.body
+  const { prompt, model = 'deepseek/deepseek-chat-v3-0324:free' } = req.body
   const apiKey = process.env.OPENROUTER_API_KEY
 
   if (!apiKey) {

@@ -23,7 +23,7 @@ export default async function handler(req, res) {
     const analysisResponse = await axios.post(
       'https://openrouter.ai/api/v1/chat/completions',
       {
-        model: 'qwen/qwq-32b:free',
+        model: 'deepseek/deepseek-chat-v3-0324:free',
         messages: [
           {
             role: 'system',

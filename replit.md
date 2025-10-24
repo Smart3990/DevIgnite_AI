@@ -225,8 +225,8 @@ Complete Project with Dependencies
 
 **FREE AI Models Used** (Updated October 2025):
 - **Planning**: `deepseek/deepseek-chat-v3-0324:free` on OpenRouter (100% FREE)
-- **Code Generation**: `meta-llama/llama-3.3-70b-instruct:free` on OpenRouter (100% FREE)
-- **Validation**: `qwen/qwq-32b:free` on OpenRouter (100% FREE)
+- **Code Generation**: `deepseek/deepseek-chat-v3-0324:free` on OpenRouter (100% FREE)
+- **Validation**: `deepseek/deepseek-r1-distill-llama-70b:free` on OpenRouter (100% FREE)
 
 **Note**: OpenRouter account is FREE to create, and all models used are FREE - no payment ever required!
 

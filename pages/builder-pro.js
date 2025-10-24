@@ -24,12 +24,12 @@ export default function BuilderPro() {
   const [activeTab, setActiveTab] = useState('preview') // preview, code, images, video, automation, files
   const [projectFiles, setProjectFiles] = useState([])
   const [selectedFile, setSelectedFile] = useState(null)
-  const [aiModel, setAiModel] = useState('qwen/qwq-32b:free')
+  const [aiModel, setAiModel] = useState('deepseek/deepseek-chat-v3-0324:free')
 
   const availableModels = [
-    { id: 'qwen/qwq-32b:free', name: 'Qwen QwQ 32B (Fast)', description: 'Fast reasoning model' },
-    { id: 'meta-llama/llama-3.3-70b-instruct:free', name: 'Llama 3.3 70B', description: 'Powerful but may rate limit' },
-    { id: 'google/gemini-2.0-flash-001:free', name: 'Gemini 2.0 Flash', description: 'Latest Google model' },
+    { id: 'deepseek/deepseek-chat-v3-0324:free', name: 'DeepSeek Chat V3 (Best)', description: 'Excellent for coding tasks' },
+    { id: 'deepseek/deepseek-r1-distill-llama-70b:free', name: 'DeepSeek R1 70B', description: 'Strong reasoning model' },
+    { id: 'google/gemini-2.0-flash-exp:free', name: 'Gemini 2.0 Flash', description: 'Fast Google model' },
   ]
 
   useEffect(() => {
