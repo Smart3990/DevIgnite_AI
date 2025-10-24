@@ -16,18 +16,22 @@ export default function ThemeToggle() {
   const applyTheme = (dark) => {
     if (dark) {
       document.documentElement.classList.add('dark')
-      document.documentElement.style.setProperty('--bg-primary', '#0f172a')
-      document.documentElement.style.setProperty('--bg-secondary', '#1e293b')
-      document.documentElement.style.setProperty('--text-primary', '#f1f5f9')
-      document.documentElement.style.setProperty('--text-secondary', '#94a3b8')
-      document.documentElement.style.setProperty('--border-color', '#334155')
+      // Dark mode colors
+      document.documentElement.style.setProperty('--replit-bg', '#0E1525')
+      document.documentElement.style.setProperty('--replit-sidebar', '#1C2333')
+      document.documentElement.style.setProperty('--replit-hover', '#242B3D')
+      document.documentElement.style.setProperty('--replit-border', '#2B3245')
+      document.documentElement.style.setProperty('--replit-text', '#F5F9FC')
+      document.documentElement.style.setProperty('--replit-text-dim', '#9DA2A6')
     } else {
       document.documentElement.classList.remove('dark')
-      document.documentElement.style.setProperty('--bg-primary', '#ffffff')
-      document.documentElement.style.setProperty('--bg-secondary', '#f8fafc')
-      document.documentElement.style.setProperty('--text-primary', '#0f172a')
-      document.documentElement.style.setProperty('--text-secondary', '#475569')
-      document.documentElement.style.setProperty('--border-color', '#e2e8f0')
+      // Light mode colors
+      document.documentElement.style.setProperty('--replit-bg', '#ffffff')
+      document.documentElement.style.setProperty('--replit-sidebar', '#f8fafc')
+      document.documentElement.style.setProperty('--replit-hover', '#f1f5f9')
+      document.documentElement.style.setProperty('--replit-border', '#e2e8f0')
+      document.documentElement.style.setProperty('--replit-text', '#0f172a')
+      document.documentElement.style.setProperty('--replit-text-dim', '#64748b')
     }
   }
 

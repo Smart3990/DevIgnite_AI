@@ -1,9 +1,10 @@
 module.exports = {
+  darkMode: 'class', // Enable dark mode via class
   content: ['./pages/**/*.{js,jsx}', './components/**/*.{js,jsx}'],
   theme: {
     extend: {
       colors: {
-        // Replit exact color scheme
+        // Replit exact color scheme (dark mode)
         'replit-bg': '#0E1525',
         'replit-sidebar': '#1C2333',
         'replit-hover': '#242B3D',

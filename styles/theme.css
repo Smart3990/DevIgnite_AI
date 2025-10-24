@@ -1,64 +1,50 @@
-/* Theme Variables */
-:root {
-  --bg-primary: #0f172a;
-  --bg-secondary: #1e293b;
-  --text-primary: #f1f5f9;
-  --text-secondary: #94a3b8;
-  --border-color: #334155;
-  --accent-cyan: #06b6d4;
-  --accent-purple: #a855f7;
-  --accent-pink: #ec4899;
+/* Theme Variables - Dark Mode (Default) */
+:root.dark {
+  --replit-bg: #0E1525;
+  --replit-sidebar: #1C2333;
+  --replit-hover: #242B3D;
+  --replit-border: #2B3245;
+  --replit-text: #F5F9FC;
+  --replit-text-dim: #9DA2A6;
 }
 
-/* Light Mode Overrides */
+/* Light Mode Variables */
 :root:not(.dark) {
-  --bg-primary: #ffffff;
-  --bg-secondary: #f8fafc;
-  --text-primary: #0f172a;
-  --text-secondary: #475569;
-  --border-color: #e2e8f0;
+  --replit-bg: #ffffff;
+  --replit-sidebar: #f8fafc;
+  --replit-hover: #f1f5f9;
+  --replit-border: #e2e8f0;
+  --replit-text: #0f172a;
+  --replit-text-dim: #64748b;
 }
 
-/* Apply theme variables to Replit color classes */
-.dark .bg-replit-bg {
-  background-color: var(--bg-primary) !important;
+/* Override Tailwind's Replit classes with CSS variables */
+.bg-replit-bg {
+  background-color: var(--replit-bg) !important;
 }
 
-.dark .bg-replit-sidebar {
-  background-color: var(--bg-secondary) !important;
+.bg-replit-sidebar {
+  background-color: var(--replit-sidebar) !important;
 }
 
-.dark .text-replit-text {
-  color: var(--text-primary) !important;
+.bg-replit-hover {
+  background-color: var(--replit-hover) !important;
 }
 
-.dark .text-replit-text-dim {
-  color: var(--text-secondary) !important;
+.text-replit-text {
+  color: var(--replit-text) !important;
 }
 
-.dark .border-replit-border {
-  border-color: var(--border-color) !important;
+.text-replit-text-dim {
+  color: var(--replit-text-dim) !important;
 }
 
-/* Light mode specific styles */
-:not(.dark) .bg-replit-bg {
-  background-color: #ffffff !important;
+.border-replit-border {
+  border-color: var(--replit-border) !important;
 }
 
-:not(.dark) .bg-replit-sidebar {
-  background-color: #f8fafc !important;
-}
-
-:not(.dark) .text-replit-text {
-  color: #0f172a !important;
-}
-
-:not(.dark) .text-replit-text-dim {
-  color: #64748b !important;
-}
-
-:not(.dark) .border-replit-border {
-  border-color: #e2e8f0 !important;
+.hover\:bg-replit-hover:hover {
+  background-color: var(--replit-hover) !important;
 }
 
 /* Smooth theme transitions */
