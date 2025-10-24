@@ -1,0 +1,88 @@
+{
+  "name": "AI Automation Workflow with Deep Search",
+  "description": "n8n-style automation that executes deep web search and runs AI workflows based on prompt descriptions",
+  "category": "automation",
+  "files": [
+    {
+      "path": "automation/workflow.json",
+      "type": "n8n-workflow",
+      "content": {
+        "name": "AI Deep Search Automation",
+        "nodes": [
+          {
+            "name": "Trigger",
+            "type": "webhook",
+            "description": "Receives prompt description"
+          },
+          {
+            "name": "Deep Web Search",
+            "type": "http-request",
+            "description": "Performs comprehensive web search"
+          },
+          {
+            "name": "AI Analysis",
+            "type": "ai-agent",
+            "description": "Analyzes search results with AI"
+          },
+          {
+            "name": "Execute Workflow",
+            "type": "code-execution",
+            "description": "Runs automated tasks based on AI decisions"
+          },
+          {
+            "name": "Output Results",
+            "type": "response",
+            "description": "Returns final results"
+          }
+        ]
+      }
+    },
+    {
+      "path": "automation/DeepSearchAgent.js",
+      "type": "node-script",
+      "prompt": "Create a Node.js script that performs deep web search using multiple search APIs, aggregates results, and ranks them by relevance. Include error handling and rate limiting."
+    },
+    {
+      "path": "automation/AIWorkflowExecutor.js",
+      "type": "node-script",
+      "prompt": "Create an AI-powered workflow executor that takes a prompt description, breaks it into tasks, executes them in sequence, and returns structured results. Include progress tracking."
+    },
+    {
+      "path": "automation/n8nIntegration.js",
+      "type": "node-script",
+      "prompt": "Create an n8n integration module that can trigger n8n workflows via REST API, monitor execution status, and retrieve results. Include authentication handling."
+    },
+    {
+      "path": "README.md",
+      "type": "markdown",
+      "prompt": "Create comprehensive documentation for the AI automation workflow, including setup instructions, usage examples, and n8n integration guide"
+    }
+  ],
+  "automationSteps": [
+    "Initialize deep web search agents",
+    "Execute multi-source search queries",
+    "Aggregate and rank search results",
+    "Analyze results with AI for relevance",
+    "Generate workflow execution plan",
+    "Execute tasks via n8n workflows",
+    "Monitor execution and handle errors",
+    "Compile and return results"
+  ],
+  "integrations": {
+    "n8n": {
+      "webhookUrl": "process.env.N8N_WEBHOOK_URL",
+      "apiKey": "process.env.N8N_API_KEY",
+      "workflows": [
+        "deep-search-workflow",
+        "ai-analysis-workflow",
+        "task-execution-workflow"
+      ]
+    },
+    "searchAPIs": [
+      "DuckDuckGo (FREE)",
+      "Brave Search (FREE tier)",
+      "SearXNG (FREE, self-hosted)",
+      "Tavily AI Search (FREE tier)"
+    ]
+  }
+}

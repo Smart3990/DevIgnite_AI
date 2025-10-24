@@ -3,10 +3,22 @@ module.exports = {
   theme: {
     extend: {
       colors: {
-        neonBlue: '#00FFFF',
-        neonPurple: '#B026FF',
-        neonCyan: '#00E6FF',
-        darkBg: '#0B0F19'
+        // Replit exact color scheme
+        'replit-bg': '#0E1525',
+        'replit-sidebar': '#1C2333',
+        'replit-hover': '#242B3D',
+        'replit-border': '#2B3245',
+        'replit-text': '#F5F9FC',
+        'replit-text-dim': '#9DA2A6',
+        'replit-accent': '#0099FF',
+        'replit-accent-hover': '#0D7FCC',
+        'replit-green': '#4CAF50',
+        'replit-red': '#F44336',
+        'replit-yellow': '#FFC107'
+      },
+      fontFamily: {
+        'mono': ['IBM Plex Mono', 'Menlo', 'Monaco', 'Courier New', 'monospace'],
+        'sans': ['-apple-system', 'BlinkMacSystemFont', 'Segoe UI', 'Roboto', 'Helvetica', 'Arial', 'sans-serif']
       }
     }
   },

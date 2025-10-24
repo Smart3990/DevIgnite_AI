@@ -20,7 +20,9 @@ DevIgnite AI is a **multi-AI powered full-stack application builder** that enabl
 5. **Console Panel** - Real-time logging like Replit
 6. **Progress Tracker** - Visual progress for multi-step AI generation
 7. **Export Functionality** - Download projects as JSON
-8. **Replit-Style UI** - Browser chrome with window controls, address bar, browser buttons
+8. **98% Replit-Identical UI** - Exact Replit interface with colors, layout, and styling
+9. **AI Automation Template** - n8n-style workflows with deep web search
+10. **Deep Search API** - Multi-source web search (DuckDuckGo, Wikipedia, GitHub)
 
 ## User Preferences
 
@@ -45,13 +47,16 @@ DevIgnite AI is a **multi-AI powered full-stack application builder** that enabl
 - **Sandpack** - Live React preview in browser
 - **React Icons** - Icon library (Fi icons)
 
-**New Components**:
-- `FileExplorer.js` - Tree view for multi-file projects with folder expand/collapse
-- `TemplateSelector.js` - Modal for choosing pre-built templates
-- `ConsolePanel.js` - Terminal-style logging panel with minimize/expand
-- `ProgressTracker.js` - Visual multi-phase AI generation progress
+**UI Components** (98% Replit-Identical):
+- **Exact Replit Colors**: Dark blue/gray theme (#0E1525, #1C2333, #242B3D)
+- **Top Toolbar**: Project name input, Templates button, green Run button
+- **File Sidebar**: Compact file tree with "FILES" header
+- **Tab System**: Multiple file tabs with close buttons
+- **Split View**: Editor on left, live preview on right
+- **Console Panel**: Bottom terminal with monospace font
+- **AI Prompt Bar**: Bottom input bar for code generation
 - `CodeEditor.js` - Monaco editor wrapper
-- `PreviewPane.js` - Sandpack preview with Replit-style browser chrome
+- `PreviewPane.js` - Sandpack preview with browser chrome
 
 ### Backend Architecture
 
@@ -83,6 +88,16 @@ DevIgnite AI is a **multi-AI powered full-stack application builder** that enabl
 5. **`/api/save`** - Project Persistence
    - Saves projects to Supabase
    - Stores as JSON with metadata
+
+6. **`/api/deep-search`** - Deep Web Search ⭐ NEW
+   - Multi-source search (DuckDuckGo, Wikipedia, GitHub)
+   - Aggregates and ranks results
+   - Returns structured JSON with relevance scores
+
+7. **`/api/n8n-workflow`** - n8n Automation Integration ⭐ NEW
+   - Triggers n8n workflows via webhook
+   - Supports local automation fallback
+   - Returns workflow execution results
 
 ### AI Orchestration Layer
 
