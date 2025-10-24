@@ -1,0 +1,43 @@
+{
+  "name": "Landing Page",
+  "description": "Modern landing page with hero, features, and CTA sections",
+  "category": "marketing",
+  "files": [
+    {
+      "path": "App.js",
+      "type": "react-component",
+      "prompt": "Create a landing page with hero section, features grid, testimonials, pricing table, and contact form"
+    },
+    {
+      "path": "components/Hero.js",
+      "type": "react-component",
+      "prompt": "Create a hero section with headline, subheadline, CTA button, and background image"
+    },
+    {
+      "path": "components/Features.js",
+      "type": "react-component",
+      "prompt": "Create a features section with icon cards in a responsive grid"
+    },
+    {
+      "path": "components/Pricing.js",
+      "type": "react-component",
+      "prompt": "Create a pricing section with 3 tier cards and feature comparison"
+    },
+    {
+      "path": "components/Contact.js",
+      "type": "react-component",
+      "prompt": "Create a contact form component with validation"
+    },
+    {
+      "path": "README.md",
+      "type": "markdown",
+      "prompt": "Create README with deployment and customization instructions"
+    }
+  ],
+  "automationSteps": [
+    "Generate all landing page sections",
+    "Apply consistent styling",
+    "Add animations and interactions",
+    "Optimize for SEO and performance"
+  ]
+}

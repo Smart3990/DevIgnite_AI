@@ -1,0 +1,63 @@
+{
+  "name": "Full Stack Application",
+  "description": "Complete full-stack app with React frontend and Node.js backend",
+  "category": "fullstack",
+  "files": [
+    {
+      "path": "frontend/App.js",
+      "type": "react-component",
+      "prompt": "Create a modern React app component with routing, state management, and API integration"
+    },
+    {
+      "path": "frontend/components/Header.js",
+      "type": "react-component",
+      "prompt": "Create a responsive header component with navigation"
+    },
+    {
+      "path": "frontend/pages/Home.js",
+      "type": "react-component",
+      "prompt": "Create a home page component with hero section and features"
+    },
+    {
+      "path": "backend/server.js",
+      "type": "node-server",
+      "prompt": "Create an Express.js server with REST API endpoints, CORS, and error handling"
+    },
+    {
+      "path": "backend/routes/api.js",
+      "type": "node-routes",
+      "prompt": "Create API routes for CRUD operations with proper error handling"
+    },
+    {
+      "path": "package.json",
+      "type": "config",
+      "content": {
+        "name": "fullstack-app",
+        "version": "1.0.0",
+        "scripts": {
+          "start": "node backend/server.js",
+          "dev": "nodemon backend/server.js"
+        },
+        "dependencies": {
+          "express": "^4.18.0",
+          "cors": "^2.8.5",
+          "react": "^18.2.0",
+          "react-dom": "^18.2.0"
+        }
+      }
+    },
+    {
+      "path": "README.md",
+      "type": "markdown",
+      "prompt": "Create a comprehensive README with setup instructions, features, and usage"
+    }
+  ],
+  "automationSteps": [
+    "Generate all frontend components",
+    "Generate backend server and routes",
+    "Create package.json and configuration files",
+    "Generate README documentation",
+    "Save project to Supabase",
+    "Send completion notification"
+  ]
+}

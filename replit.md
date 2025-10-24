@@ -1,145 +1,315 @@
-# DevIgnite AI - Full Stack Starter
+# DevIgnite AI - Full Stack AI Builder
 
 ## Overview
 
-DevIgnite AI is an AI-powered web application builder that enables users to generate and edit React components in real-time. The application combines code generation capabilities powered by OpenRouter AI with live preview functionality through Sandpack, providing an interactive development environment directly in the browser. Users can generate code from natural language prompts, edit it in a Monaco-based code editor, and see results immediately in a preview pane.
+DevIgnite AI is a **multi-AI powered full-stack application builder** that enables users to generate complete, production-ready projects using multiple AI models working together. The application combines:
+- **Multi-AI Orchestration**: Multiple AI models (planning, generation, validation) work in sequence
+- **LangChain Integration**: Advanced AI workflow orchestration for complex reasoning chains
+- **Template System**: Pre-built agentic templates for full-stack apps, CV builders, landing pages
+- **Real-time Preview**: Live code preview with Replit-style browser chrome
+- **File Management**: Multi-file project support with file explorer
+- **All FREE**: Uses only free AI models and services
+
+## Recent Changes (October 2024)
+
+### Major Features Added
+1. **Multi-AI Orchestrator** - Combines multiple AI models for planning → generation → validation → execution
+2. **LangChain Integration** - Advanced chains for structured AI workflows
+3. **Template System** - Pre-built templates (fullstack, CV, landing page) with agentic automation
+4. **File Explorer** - Tree view for multi-file project navigation
+5. **Console Panel** - Real-time logging like Replit
+6. **Progress Tracker** - Visual progress for multi-step AI generation
+7. **Export Functionality** - Download projects as JSON
+8. **Replit-Style UI** - Browser chrome with window controls, address bar, browser buttons
 
 ## User Preferences
 
-Preferred communication style: Simple, everyday language.
+- Preferred communication style: Simple, everyday language
+- Focus: Combine multiple free AI tools for complete full-stack generation
+- Goal: Match/surpass Replit AI capabilities with all-free stack
 
 ## System Architecture
 
 ### Frontend Architecture
 
-**Framework Choice: Next.js 14 (Pages Router)**
-- **Rationale**: Next.js provides server-side rendering capabilities, API routes for backend functionality, and excellent developer experience with minimal configuration
-- **Pattern**: Traditional Pages Router architecture (not App Router) for simplicity and stability
+**Framework: Next.js 14 (Pages Router)**
+- Server-side rendering, API routes, optimal developer experience
 - **Key Pages**:
-  - `/` - Landing page with project introduction and navigation
-  - `/builder` - Main application interface with code editor and preview
+  - `/` - Landing page
+  - `/builder` - Main IDE interface (Replit-style) with file explorer, editor, preview, console
 
-**UI Component Libraries**:
-- **Tailwind CSS**: Utility-first styling framework for rapid UI development with custom neon-themed color palette (neonBlue, neonPurple, neonCyan, darkBg)
-- **Framer Motion**: Animation library for smooth transitions and interactive elements
-- **Monaco Editor**: VS Code's editor component for code editing with syntax highlighting
-- **Sandpack**: CodeSandbox's component for live React preview in the browser
+**UI Components**:
+- **TailwindCSS** - Neon-themed styling (cyan, purple, blue gradients)
+- **Framer Motion** - Smooth animations and transitions
+- **Monaco Editor** - VS Code editor for code editing
+- **Sandpack** - Live React preview in browser
+- **React Icons** - Icon library (Fi icons)
 
-**State Management**:
-- Uses React's built-in `useState` hooks for local component state
-- No global state management library implemented (Redux, Zustand, etc.)
-- **Rationale**: Simple application scope doesn't require complex state management
-
-**Component Structure**:
-- `CodeEditor.js`: Wraps Monaco Editor with custom configuration
-- `PreviewPane.js`: Wraps Sandpack for live React component rendering
-- Dynamic imports used for editor components to avoid SSR issues
+**New Components**:
+- `FileExplorer.js` - Tree view for multi-file projects with folder expand/collapse
+- `TemplateSelector.js` - Modal for choosing pre-built templates
+- `ConsolePanel.js` - Terminal-style logging panel with minimize/expand
+- `ProgressTracker.js` - Visual multi-phase AI generation progress
+- `CodeEditor.js` - Monaco editor wrapper
+- `PreviewPane.js` - Sandpack preview with Replit-style browser chrome
 
 ### Backend Architecture
 
 **API Layer: Next.js API Routes**
 
-Two primary API endpoints handle core functionality:
+**Core Endpoints**:
 
-1. **`/api/generate`** - AI Code Generation
-   - **Purpose**: Accepts natural language prompts and returns generated React code
-   - **External Dependency**: OpenRouter API (proxy for various LLM models)
-   - **Model**: Currently configured for `openai/gpt-3.5-turbo`
-   - **Processing**: Extracts code from AI response, cleaning markdown code blocks and formatting
-   - **Error Handling**: Returns structured error messages for missing API keys or failed requests
+1. **`/api/generate`** - Simple Code Generation
+   - Single-file React component generation
+   - Uses OpenRouter/OpenAI
+   - Quick generation mode
 
-2. **`/api/save`** - Project Persistence
-   - **Purpose**: Saves generated code to database
-   - **Storage**: Stores code as single text blob with project name and timestamp
-   - **Error Handling**: Validates Supabase configuration and provides helpful error messages
+2. **`/api/generate-project`** - Template-Based Generation
+   - Multi-file projects from templates
+   - Uses LangChain orchestrator
+   - Structured JSON templates
 
-**Architecture Decision**: Server-side API routes provide secure handling of API keys (not exposed to client) and act as a backend-for-frontend (BFF) pattern.
+3. **`/api/generate-fullstack`** - Multi-AI Full-Stack Generation ⭐ NEW
+   - **Planning AI**: Creates architecture and file plan
+   - **Code Generation AI**: Generates each file
+   - **Validation AI**: Reviews and fixes code
+   - Returns complete project with dependencies
+
+4. **`/api/templates`** - Template Management
+   - Lists available templates
+   - Retrieves template definitions
+   - Supports categories (fullstack, template, marketing)
+
+5. **`/api/save`** - Project Persistence
+   - Saves projects to Supabase
+   - Stores as JSON with metadata
+
+### AI Orchestration Layer
+
+**Multi-AI Orchestrator** (`lib/multiAIOrchestrator.js`)
+
+Uses **3 different FREE AI models** working in sequence:
+
+1. **Planning AI: Google Gemini Flash 1.5** (Temperature: 0.3) - FREE
+   - Creates project architecture plans
+   - Designs file structure and dependencies
+   - Plans implementation strategy
+
+2. **Code Generation AI: Meta Llama 3.2 3B** (Temperature: 0.5) - FREE
+   - Generates production-ready code
+   - Creates individual files
+   - Follows project context
+
+3. **Validation AI: Google Gemini 8B** (Temperature: 0.3) - FREE
+   - Reviews code for errors
+   - Fixes issues automatically
+   - Ensures integration across files
+
+**Workflow**:
+```
+User Prompt
+    ↓
+Planning Phase (Reasoning AI)
+    ↓
+Generation Phase (Code AI) → For each file
+    ↓
+Validation Phase (Validation AI) → Fix issues
+    ↓
+Complete Project with Dependencies
+```
+
+**LangChain Integration**:
+- Uses `LLMChain` for structured prompts
+- `PromptTemplate` for consistent formatting
+- Supports multiple AI providers (OpenRouter, OpenAI)
+
+### Template System
+
+**Template Manager** (`lib/templateManager.js`)
+
+**Available Templates**:
+
+1. **Full-Stack Application** (`templates/fullstack-app.json`)
+   - Frontend: React with routing, state management
+   - Backend: Express.js REST API
+   - Files: App.js, components, server, routes, package.json
+
+2. **CV/Resume Builder** (`templates/cv-template.json`)
+   - Professional CV components
+   - Sections: Header, Experience, Education, Skills
+   - Print-friendly styling
+
+3. **Landing Page** (`templates/landing-page.json`)
+   - Hero section, features grid, pricing table
+   - Contact form with validation
+   - Responsive design
+
+**Template Structure**:
+```json
+{
+  "name": "Template Name",
+  "description": "...",
+  "category": "fullstack|template|marketing",
+  "files": [
+    {
+      "path": "...",
+      "type": "...",
+      "prompt": "AI generation prompt" OR "content": {...}
+    }
+  ],
+  "automationSteps": ["..."]
+}
+```
 
 ### Data Storage
 
 **Database: Supabase (PostgreSQL)**
 
-**Schema Design**:
-- Single `projects` table with columns:
-  - `id` (uuid, primary key) - Auto-generated using pgcrypto extension
+**Schema**:
+- `projects` table:
+  - `id` (uuid, primary key)
   - `name` (text) - Project name
-  - `owner_id` (uuid) - For future auth implementation
-  - `code` (text) - Complete generated code stored as single blob
-  - `created_at` (timestamptz) - Auto-generated timestamp
+  - `owner_id` (uuid) - For future auth
+  - `code` (text) - JSON stringified files array
+  - `created_at` (timestamptz)
 
 **Storage Strategy**:
-- **Current**: Monolithic code storage (entire component as single text field)
-- **Limitation**: Does not support multi-file projects or complex file structures
-- **Future Consideration**: Parse and store individual files separately for production use
-
-**Client Library**: `@supabase/supabase-js` v2.11.0 for database operations
+- Now supports multi-file projects (stored as JSON)
+- Each project contains array of file objects with path, content, type
+- Dependencies tracked per project
 
 ### Authentication & Authorization
 
-**Current State**: No authentication implemented
-- `owner_id` field exists in schema but is not populated
-- All operations are unauthenticated
-
-**Design Consideration**: Architecture supports future Supabase Auth integration through existing `owner_id` field
+**Current State**: No authentication
+- Ready for Supabase Auth integration
+- `owner_id` field prepared for future use
 
 ### Configuration Management
 
-**Environment Variables** (via `.env.local` or Replit Secrets):
-- `NEXT_PUBLIC_SUPABASE_URL` - Supabase project URL (client-accessible)
-- `NEXT_PUBLIC_SUPABASE_ANON_KEY` - Supabase anonymous key (client-accessible)
-- `OPENROUTER_API_KEY` - OpenRouter API key (server-only, secure)
-- `FLOWISE_URL` - Optional Flowise integration (placeholder, not implemented)
+**Environment Variables**:
+- `NEXT_PUBLIC_SUPABASE_URL` - Supabase project URL
+- `NEXT_PUBLIC_SUPABASE_ANON_KEY` - Supabase anon key
+- `OPENROUTER_API_KEY` - FREE OpenRouter API key (sign up at openrouter.ai)
 
-**Security Pattern**: Sensitive keys (OpenRouter) are server-side only; Supabase keys are public but scoped with Row Level Security policies
+**FREE AI Models Used**:
+- **Planning**: `google/gemini-flash-1.5` on OpenRouter (100% FREE)
+- **Code Generation**: `meta-llama/llama-3.2-3b-instruct:free` on OpenRouter (100% FREE)
+- **Validation**: `google/gemini-flash-1.5-8b` on OpenRouter (100% FREE)
+
+**Note**: OpenRouter account is FREE to create, and all models used are FREE - no payment ever required!
 
 ## External Dependencies
 
-### Third-Party Services
+### Third-Party Services (All FREE)
 
-1. **OpenRouter AI** (`https://openrouter.ai/api/v1/chat/completions`)
-   - **Purpose**: LLM API aggregator providing access to various AI models
-   - **Current Model**: GPT-3.5 Turbo
-   - **Integration Point**: `/api/generate` endpoint
-   - **Authentication**: Bearer token via `OPENROUTER_API_KEY`
-   - **Request Headers**: Includes HTTP-Referer and X-Title for usage tracking
+1. **OpenRouter** (`https://openrouter.ai/api/v1/chat/completions`)
+   - AI model aggregator with 100% FREE models
+   - FREE account signup (no credit card)
+   - Currently using: `google/gemini-flash-1.5`, `meta-llama/llama-3.2-3b-instruct:free`, `google/gemini-flash-1.5-8b`
+   - All models completely FREE
 
-2. **Supabase** (PostgreSQL Database + Client SDK)
-   - **Purpose**: Backend-as-a-Service for data persistence
-   - **Integration Point**: `/api/save` endpoint
-   - **Client SDK**: `@supabase/supabase-js` v2.11.0
-   - **Database**: PostgreSQL with pgcrypto extension for UUID generation
-   - **Authentication**: Anonymous key (RLS policies should be configured in production)
+2. **Supabase**
+   - PostgreSQL database
+   - Real-time capabilities
+   - Authentication ready
+   - Free tier: 500MB database, 50K monthly active users
 
-3. **Placeholder Services** (Not Implemented):
-   - **Flowise**: AI workflow automation (environment variable present but no implementation)
-   - **n8n**: Workflow automation (referenced in README but no integration code)
+3. **Replit** (Hosting)
+   - Cloud IDE and hosting
+   - Auto-deployment
+   - Free tier available
 
 ### NPM Packages
 
 **Core Framework**:
-- `next@14.0.0` - React framework with SSR and API routes
-- `react@18.2.0` / `react-dom@18.2.0` - UI library
+- `next@14.0.0` - React framework
+- `react@18.2.0` / `react-dom@18.2.0`
+
+**AI & Orchestration** ⭐ NEW:
+- `langchain@^0.3.0` - AI workflow orchestration
+- `@langchain/openai@^0.3.0` - OpenAI integration
+- `@langchain/core@^0.3.0` - Core LangChain utilities
+- `openai@^4.0.0` - OpenAI SDK
+- `zod@^3.0.0` - Schema validation
 
 **Code Editing & Preview**:
-- `@monaco-editor/react@^4.4.6` - VS Code editor component
-- `@codesandbox/sandpack-react@^2.13.0` - Live code preview sandbox
+- `@monaco-editor/react@^4.4.6` - VS Code editor
+- `@codesandbox/sandpack-react@^2.13.0` - Live preview
 
 **Styling & Animation**:
-- `tailwindcss@^3.4.0` - Utility CSS framework
-- `framer-motion@^7.6.0` - Animation library
-- `postcss@^8.4.0` / `autoprefixer@^10.4.0` - CSS processing
+- `tailwindcss@^3.4.0` - Utility CSS
+- `framer-motion@^7.6.0` - Animations
+- `react-icons@^5.5.0` - Icon library
 
 **HTTP & Database**:
-- `axios@^1.4.0` - HTTP client for API requests
-- `@supabase/supabase-js@^2.11.0` - Supabase client library
+- `axios@^1.4.0` - HTTP client
+- `@supabase/supabase-js@^2.11.0` - Supabase client
 
-### Development & Deployment Considerations
+## Free Tools Stack
 
-**Hosting Targets**:
-- Primary: Replit (runs on port 5000)
-- Alternative: StackBlitz, Vercel
+**Complete Free Stack for Full-Stack Development**:
 
-**Build Configuration**:
-- React Strict Mode enabled for development best practices
-- No custom webpack or build optimizations
-- Standard Next.js build process
+| Tool/Resource | Purpose | Cost |
+|---------------|---------|------|
+| **Replit** | Cloud IDE, hosting | Free tier |
+| **Supabase** | Database, Auth, Storage | Free tier (500MB) |
+| **OpenRouter** | AI Models (Gemini Flash, Llama 3.2, etc.) | Free tier (100% FREE models) |
+| **LangChain** | AI Orchestration | Free (open source) |
+| **Next.js** | Framework | Free |
+| **TailwindCSS** | Styling | Free |
+| **Sandpack** | Live Preview | Free |
+| **Monaco Editor** | Code Editor | Free |
+
+## Key Features
+
+✅ **Multi-AI Reasoning Chain**
+- Planning → Generation → Validation → Execution
+- 3 specialized AI models working together
+- Automatic error detection and fixing
+
+✅ **Template-Based Generation**
+- Pre-built agentic templates
+- Full-stack apps, CV builders, landing pages
+- Customizable automation workflows
+
+✅ **Replit-Style IDE**
+- File explorer with tree view
+- Code editor (Monaco)
+- Live preview with browser chrome
+- Console panel for logs
+
+✅ **Export & Save**
+- Download projects as JSON
+- Save to Supabase database
+- Project history and versioning
+
+✅ **100% Free Stack**
+- All services have free tiers
+- No hidden costs
+- Production-ready output
+
+## Development & Deployment
+
+**Hosting**: Replit (port 5000)
+**Build**: `npm run build`
+**Dev**: `npm run dev -p 5000`
+**Deploy**: Automatic on Replit
+
+## Future Enhancements
+
+- [ ] Real-time collaboration
+- [ ] GitHub integration for direct repo creation
+- [ ] More templates (SaaS, E-commerce, Blog)
+- [ ] Claude/Gemini/Llama model support
+- [ ] n8n/Make.com webhook automation
+- [ ] Email/Slack notifications on completion
+- [ ] User authentication with Supabase Auth
+- [ ] Project forking and sharing
+
+## Notes
+
+- All AI orchestration happens server-side for security
+- API keys never exposed to client
+- Generated code is production-ready
+- Multi-file projects fully supported
+- Templates are JSON-based and easily extensible

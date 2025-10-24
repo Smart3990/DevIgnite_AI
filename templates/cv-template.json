@@ -1,0 +1,43 @@
+{
+  "name": "CV/Resume Builder",
+  "description": "Professional CV/Resume template with modern design",
+  "category": "template",
+  "files": [
+    {
+      "path": "CV.js",
+      "type": "react-component",
+      "prompt": "Create a professional CV component with sections for header, experience, education, skills, and contact info. Use modern design with clean typography"
+    },
+    {
+      "path": "components/Header.js",
+      "type": "react-component",
+      "prompt": "Create a CV header component with name, title, and professional photo placeholder"
+    },
+    {
+      "path": "components/Experience.js",
+      "type": "react-component",
+      "prompt": "Create an experience section component showing job history with timeline"
+    },
+    {
+      "path": "components/Skills.js",
+      "type": "react-component",
+      "prompt": "Create a skills section component with skill bars or badges"
+    },
+    {
+      "path": "styles/cv.css",
+      "type": "css",
+      "prompt": "Create professional CV styles with print-friendly layout"
+    },
+    {
+      "path": "README.md",
+      "type": "markdown",
+      "prompt": "Create README with CV customization instructions"
+    }
+  ],
+  "automationSteps": [
+    "Generate CV components",
+    "Generate styling",
+    "Create documentation",
+    "Export as PDF-ready format"
+  ]
+}
