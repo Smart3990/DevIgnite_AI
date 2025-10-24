@@ -19,7 +19,7 @@ export default async function handler(req, res) {
     const response = await axios.post(
       'https://openrouter.ai/api/v1/chat/completions',
       {
-        model: 'meta-llama/llama-3.3-70b-instruct:free',
+        model: 'deepseek/deepseek-chat-v3-0324:free',
         messages: [
           {
             role: 'system',
@@ -51,9 +51,27 @@ export default async function handler(req, res) {
     res.status(200).json({ code: cleanCode.trim() })
   } catch (error) {
     console.error('OpenRouter API error:', error.response?.data || error.message)
+    
+    // Handle rate limiting specifically
+    if (error.response?.data?.error?.code === 429) {
+      return res.status(429).json({ 
+        error: 'AI model temporarily busy',
+        message: 'Free AI models are experiencing high demand. Please wait 30 seconds and try again.',
+        retryAfter: 30
+      })
+    }
+    
+    // Handle moderation/permission errors
+    if (error.response?.data?.error?.code === 403) {
+      return res.status(403).json({ 
+        error: 'Content moderation issue',
+        message: 'Your prompt was flagged. Please try a different request.',
+      })
+    }
+    
     res.status(500).json({ 
       error: 'Failed to generate code',
-      details: error.response?.data?.error || error.message
+      details: error.response?.data?.error?.message || error.message
     })
   }
 }
