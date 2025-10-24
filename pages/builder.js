@@ -1,48 +1,23 @@
 import { useState } from 'react'
 import dynamic from 'next/dynamic'
-import { motion } from 'framer-motion'
+import { motion, AnimatePresence } from 'framer-motion'
 import Link from 'next/link'
-import { 
-  FiPlay, FiFolder, FiFile, FiChevronRight, FiChevronDown, 
-  FiSearch, FiSettings, FiDownload, FiX, FiPlus, FiCode
-} from 'react-icons/fi'
+import { FiSend, FiLoader, FiCheck, FiAlertCircle, FiCode } from 'react-icons/fi'
 
-const CodeEditor = dynamic(() => import('../components/CodeEditor'), { ssr: false })
 const PreviewPane = dynamic(() => import('../components/PreviewPane'), { ssr: false })
-const TemplateSelector = dynamic(() => import('../components/TemplateSelector'), { ssr: false })
 
 export default function Builder() {
-  const [files, setFiles] = useState([
-    {
-      path: 'App.js',
-      content: `export default function App() {
-  return (
-    <div style={{ padding: '20px', fontFamily: 'system-ui' }}>
-      <h1>Hello DevIgnite!</h1>
-      <p>Start building your app here...</p>
-    </div>
-  )
-}`,
-      type: 'react-component'
-    }
-  ])
-  const [selectedFile, setSelectedFile] = useState(files[0])
-  const [openTabs, setOpenTabs] = useState([files[0]])
+  const [messages, setMessages] = useState([])
   const [prompt, setPrompt] = useState('')
   const [loading, setLoading] = useState(false)
-  const [showTemplates, setShowTemplates] = useState(false)
-  const [consoleLogs, setConsoleLogs] = useState([])
+  const [generatedCode, setGeneratedCode] = useState('')
   const [projectName, setProjectName] = useState('my-project')
-  const [showProgress, setShowProgress] = useState(false)
-  const [progress, setProgress] = useState([])
-  const [currentPhase, setCurrentPhase] = useState(null)
-  const [sidebarCollapsed, setSidebarCollapsed] = useState(false)
-  const [consoleCollapsed, setConsoleCollapsed] = useState(false)
 
-  const addLog = (message, type = 'info') => {
-    setConsoleLogs(prev => [...prev, {
-      message,
+  const addMessage = (content, type = 'user', status = null) => {
+    setMessages(prev => [...prev, {
+      content,
       type,
+      status,
       timestamp: new Date().toISOString()
     }])
   }
@@ -50,287 +25,225 @@ export default function Builder() {
   const handleGenerate = async () => {
     if (!prompt.trim()) return
     
+    const userPrompt = prompt
+    setPrompt('')
+    addMessage(userPrompt, 'user')
     setLoading(true)
-    addLog('Starting code generation...', 'info')
     
-    try {
-      const response = await fetch('/api/generate', {
-        method: 'POST',
-        headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify({ prompt })
-      })
-      
-      const data = await response.json()
-      if (data.code) {
-        const newFile = {
-          path: 'App.js',
-          content: data.code,
-          type: 'react-component'
-        }
-        setFiles([newFile])
-        setSelectedFile(newFile)
-        setOpenTabs([newFile])
-        addLog('Code generated successfully!', 'success')
-      }
-    } catch (error) {
-      console.error('Generation error:', error)
-      addLog('Failed to generate code', 'error')
-    } finally {
-      setLoading(false)
-    }
-  }
-
-  const handleFullStackGenerate = async () => {
-    if (!prompt.trim()) return
-    
-    setLoading(true)
-    setShowProgress(true)
-    setProgress([])
-    setCurrentPhase('planning')
-    addLog('Starting multi-AI full-stack generation...', 'info')
+    // Add AI thinking message
+    addMessage('Generating your project...', 'ai', 'loading')
     
     try {
       const response = await fetch('/api/generate-fullstack', {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify({ prompt })
+        body: JSON.stringify({ prompt: userPrompt })
       })
       
       const data = await response.json()
+      
       if (data.success && data.project) {
-        setProgress(data.progress || [])
-        setCurrentPhase('complete')
-        setFiles(data.project.files)
-        setSelectedFile(data.project.files[0])
-        setOpenTabs([data.project.files[0]])
+        // Update last message to success
+        setMessages(prev => {
+          const newMessages = [...prev]
+          newMessages[newMessages.length - 1] = {
+            ...newMessages[newMessages.length - 1],
+            status: 'success',
+            content: `✨ Generated ${data.project.files.length} files successfully!`
+          }
+          return newMessages
+        })
+        
+        // Set the generated code for preview
+        const mainFile = data.project.files.find(f => f.path === 'App.js') || data.project.files[0]
+        setGeneratedCode(mainFile.content)
         setProjectName(data.project.name.toLowerCase().replace(/\s+/g, '-'))
         
-        addLog(`✨ Full-stack project generated`, 'success')
-        addLog(`📁 Files: ${data.project.files.length}`, 'info')
+        // Add file details
+        addMessage(
+          `Created: ${data.project.files.map(f => f.path).join(', ')}`,
+          'ai',
+          'info'
+        )
       } else {
-        addLog(data.error || data.message || 'Failed to generate', 'error')
-        setCurrentPhase(null)
+        setMessages(prev => {
+          const newMessages = [...prev]
+          newMessages[newMessages.length - 1] = {
+            ...newMessages[newMessages.length - 1],
+            status: 'error',
+            content: data.error || 'Failed to generate project. Please try again.'
+          }
+          return newMessages
+        })
       }
     } catch (error) {
-      console.error('Full-stack generation error:', error)
-      addLog('Failed to generate full-stack project', 'error')
-      setCurrentPhase(null)
+      console.error('Generation error:', error)
+      setMessages(prev => {
+        const newMessages = [...prev]
+        newMessages[newMessages.length - 1] = {
+          ...newMessages[newMessages.length - 1],
+          status: 'error',
+          content: 'An error occurred. Please try again.'
+        }
+        return newMessages
+      })
     } finally {
       setLoading(false)
-      setTimeout(() => setShowProgress(false), 3000)
     }
-  }
-
-  const handleFileSelect = (file) => {
-    setSelectedFile(file)
-    if (!openTabs.find(t => t.path === file.path)) {
-      setOpenTabs([...openTabs, file])
-    }
-    addLog(`Opened: ${file.path}`, 'info')
-  }
-
-  const handleTabClose = (file) => {
-    const newTabs = openTabs.filter(t => t.path !== file.path)
-    setOpenTabs(newTabs)
-    if (selectedFile.path === file.path && newTabs.length > 0) {
-      setSelectedFile(newTabs[newTabs.length - 1])
-    }
-  }
-
-  const handleCodeChange = (newCode) => {
-    const updatedFiles = files.map(f => 
-      f.path === selectedFile.path ? { ...f, content: newCode } : f
-    )
-    setFiles(updatedFiles)
-    setSelectedFile({ ...selectedFile, content: newCode })
-  }
-
-  const renderFileTree = (files) => {
-    return files.map(file => (
-      <div
-        key={file.path}
-        className={`flex items-center gap-2 px-3 py-1.5 cursor-pointer text-sm hover:bg-replit-hover transition-colors ${
-          selectedFile?.path === file.path ? 'bg-replit-hover border-l-2 border-replit-accent' : ''
-        }`}
-        onClick={() => handleFileSelect(file)}
-      >
-        <FiFile className="w-4 h-4 text-replit-text-dim" />
-        <span className="text-replit-text text-sm">{file.path}</span>
-      </div>
-    ))
   }
 
   return (
     <div className="h-screen bg-replit-bg flex flex-col text-replit-text font-sans">
-      {/* Top Toolbar - Exact Replit style */}
-      <div className="h-12 bg-replit-sidebar border-b border-replit-border flex items-center px-4 gap-4">
-        <Link href="/">
-          <div className="font-semibold text-replit-accent cursor-pointer">DevIgnite</div>
-        </Link>
-        
-        <div className="flex-1 flex items-center gap-2">
-          <input
-            type="text"
-            value={projectName}
-            onChange={(e) => setProjectName(e.target.value)}
-            className="bg-replit-bg border border-replit-border rounded px-3 py-1 text-sm text-replit-text focus:outline-none focus:border-replit-accent w-48"
-            placeholder="project-name"
-          />
+      {/* Simple Top Bar */}
+      <div className="h-12 bg-replit-sidebar border-b border-replit-border flex items-center justify-between px-6">
+        <div className="flex items-center gap-4">
+          <Link href="/">
+            <div className="font-bold text-lg text-replit-accent cursor-pointer">DevIgnite AI</div>
+          </Link>
+          <span className="text-sm text-replit-text-dim">Full-Stack AI Builder</span>
         </div>
-
-        <div className="flex items-center gap-2">
-          <button
-            onClick={() => setShowTemplates(true)}
-            className="px-3 py-1.5 bg-replit-bg border border-replit-border rounded text-sm hover:bg-replit-hover transition-colors"
-          >
-            Templates
-          </button>
-          <button
-            onClick={handleFullStackGenerate}
-            disabled={loading}
-            className="px-4 py-1.5 bg-replit-green text-white rounded text-sm hover:bg-opacity-90 transition-colors disabled:opacity-50 flex items-center gap-2 font-medium"
-          >
-            <FiPlay className="w-3.5 h-3.5" />
-            {loading ? 'Running...' : 'Run'}
-          </button>
+        
+        <div className="text-sm text-replit-text-dim">
+          {projectName}
         </div>
       </div>
 
-      {/* Main Content Area */}
+      {/* Main Content - Chat + Preview Side by Side */}
       <div className="flex-1 flex min-h-0">
-        {/* Sidebar - Files */}
-        {!sidebarCollapsed && (
-          <div className="w-56 bg-replit-sidebar border-r border-replit-border flex flex-col">
-            <div className="h-10 flex items-center justify-between px-3 border-b border-replit-border">
-              <span className="text-xs font-semibold uppercase text-replit-text-dim tracking-wide">Files</span>
-              <button className="hover:bg-replit-hover p-1 rounded">
-                <FiPlus className="w-4 h-4 text-replit-text-dim" />
-              </button>
-            </div>
-            <div className="flex-1 overflow-y-auto">
-              {renderFileTree(files)}
-            </div>
-          </div>
-        )}
-
-        {/* Editor Area */}
-        <div className="flex-1 flex flex-col min-w-0">
-          {/* Tab Bar */}
-          <div className="h-10 bg-replit-sidebar border-b border-replit-border flex items-center overflow-x-auto">
-            {openTabs.map(tab => (
-              <div
-                key={tab.path}
-                className={`flex items-center gap-2 px-4 h-full border-r border-replit-border cursor-pointer group ${
-                  selectedFile?.path === tab.path 
-                    ? 'bg-replit-bg' 
-                    : 'hover:bg-replit-hover'
-                }`}
-                onClick={() => setSelectedFile(tab)}
-              >
-                <FiFile className="w-3.5 h-3.5 text-replit-text-dim" />
-                <span className="text-sm text-replit-text">{tab.path}</span>
-                <button
-                  onClick={(e) => {
-                    e.stopPropagation()
-                    handleTabClose(tab)
-                  }}
-                  className="opacity-0 group-hover:opacity-100 hover:bg-replit-hover p-0.5 rounded"
-                >
-                  <FiX className="w-3 h-3 text-replit-text-dim" />
-                </button>
+        {/* Left Side - AI Chat Interface */}
+        <div className="w-1/2 flex flex-col bg-replit-bg border-r border-replit-border">
+          {/* Chat Messages */}
+          <div className="flex-1 overflow-y-auto p-6 space-y-4">
+            {messages.length === 0 ? (
+              <div className="h-full flex flex-col items-center justify-center text-center px-8">
+                <div className="w-16 h-16 rounded-full bg-replit-accent bg-opacity-10 flex items-center justify-center mb-4">
+                  <FiCode className="w-8 h-8 text-replit-accent" />
+                </div>
+                <h2 className="text-xl font-semibold text-replit-text mb-2">
+                  What would you like to build?
+                </h2>
+                <p className="text-replit-text-dim text-sm max-w-md">
+                  Describe your project and I'll generate a complete, production-ready application using multiple AI models.
+                </p>
+                <div className="mt-8 space-y-2 w-full max-w-md">
+                  <button
+                    onClick={() => setPrompt('Build a todo app with React')}
+                    className="w-full text-left px-4 py-3 bg-replit-sidebar hover:bg-replit-hover border border-replit-border rounded-lg transition-colors text-sm"
+                  >
+                    Build a todo app with React
+                  </button>
+                  <button
+                    onClick={() => setPrompt('Create a landing page for a SaaS product')}
+                    className="w-full text-left px-4 py-3 bg-replit-sidebar hover:bg-replit-hover border border-replit-border rounded-lg transition-colors text-sm"
+                  >
+                    Create a landing page for a SaaS product
+                  </button>
+                  <button
+                    onClick={() => setPrompt('Build a calculator app')}
+                    className="w-full text-left px-4 py-3 bg-replit-sidebar hover:bg-replit-hover border border-replit-border rounded-lg transition-colors text-sm"
+                  >
+                    Build a calculator app
+                  </button>
+                </div>
               </div>
-            ))}
-          </div>
-
-          {/* Editor/Preview Split */}
-          <div className="flex-1 grid grid-cols-2 min-h-0">
-            {/* Code Editor */}
-            <div className="bg-replit-bg border-r border-replit-border overflow-hidden">
-              <CodeEditor 
-                code={selectedFile?.content || ''} 
-                onChange={handleCodeChange} 
-              />
-            </div>
-
-            {/* Preview */}
-            <div className="bg-white overflow-hidden">
-              <PreviewPane code={selectedFile?.content || ''} />
-            </div>
-          </div>
-
-          {/* Console - Replit style */}
-          {!consoleCollapsed && (
-            <div className="h-48 bg-replit-sidebar border-t border-replit-border flex flex-col">
-              <div className="h-10 flex items-center justify-between px-3 border-b border-replit-border">
-                <span className="text-xs font-semibold uppercase text-replit-text-dim tracking-wide">Console</span>
-                <button 
-                  onClick={() => setConsoleCollapsed(true)}
-                  className="hover:bg-replit-hover p-1 rounded"
-                >
-                  <FiChevronDown className="w-4 h-4 text-replit-text-dim" />
-                </button>
-              </div>
-              <div className="flex-1 overflow-y-auto p-3 font-mono text-xs">
-                {consoleLogs.length === 0 ? (
-                  <div className="text-replit-text-dim italic">No logs yet...</div>
-                ) : (
-                  consoleLogs.map((log, index) => (
+            ) : (
+              <AnimatePresence>
+                {messages.map((message, index) => (
+                  <motion.div
+                    key={index}
+                    initial={{ opacity: 0, y: 10 }}
+                    animate={{ opacity: 1, y: 0 }}
+                    transition={{ duration: 0.2 }}
+                    className={`flex gap-3 ${message.type === 'user' ? 'justify-end' : 'justify-start'}`}
+                  >
+                    {message.type === 'ai' && (
+                      <div className="w-8 h-8 rounded-full bg-replit-accent bg-opacity-20 flex items-center justify-center flex-shrink-0">
+                        {message.status === 'loading' && <FiLoader className="w-4 h-4 text-replit-accent animate-spin" />}
+                        {message.status === 'success' && <FiCheck className="w-4 h-4 text-replit-green" />}
+                        {message.status === 'error' && <FiAlertCircle className="w-4 h-4 text-replit-red" />}
+                        {message.status === 'info' && <FiCode className="w-4 h-4 text-replit-accent" />}
+                        {!message.status && <FiCode className="w-4 h-4 text-replit-accent" />}
+                      </div>
+                    )}
+                    
                     <div
-                      key={index}
-                      className={`mb-1 ${
-                        log.type === 'error' ? 'text-replit-red' :
-                        log.type === 'success' ? 'text-replit-green' :
-                        log.type === 'warning' ? 'text-replit-yellow' :
-                        'text-replit-text-dim'
+                      className={`max-w-[80%] rounded-lg px-4 py-2.5 ${
+                        message.type === 'user'
+                          ? 'bg-replit-accent text-white'
+                          : message.status === 'error'
+                          ? 'bg-replit-red bg-opacity-10 text-replit-red border border-replit-red border-opacity-20'
+                          : message.status === 'success'
+                          ? 'bg-replit-green bg-opacity-10 text-replit-green border border-replit-green border-opacity-20'
+                          : 'bg-replit-sidebar text-replit-text border border-replit-border'
                       }`}
                     >
-                      {log.message}
+                      <p className="text-sm whitespace-pre-wrap">{message.content}</p>
                     </div>
-                  ))
+
+                    {message.type === 'user' && (
+                      <div className="w-8 h-8 rounded-full bg-replit-text bg-opacity-10 flex items-center justify-center flex-shrink-0">
+                        <span className="text-xs font-semibold">You</span>
+                      </div>
+                    )}
+                  </motion.div>
+                ))}
+              </AnimatePresence>
+            )}
+          </div>
+
+          {/* Prompt Input */}
+          <div className="p-4 border-t border-replit-border">
+            <div className="flex gap-2">
+              <input
+                type="text"
+                value={prompt}
+                onChange={(e) => setPrompt(e.target.value)}
+                placeholder="Describe what you want to build..."
+                className="flex-1 bg-replit-sidebar border border-replit-border rounded-lg px-4 py-3 text-sm text-replit-text placeholder-replit-text-dim focus:outline-none focus:border-replit-accent transition-colors"
+                onKeyPress={(e) => e.key === 'Enter' && !loading && handleGenerate()}
+                disabled={loading}
+              />
+              <button
+                onClick={handleGenerate}
+                disabled={loading || !prompt.trim()}
+                className="px-6 py-3 bg-replit-accent text-white rounded-lg text-sm font-medium hover:bg-replit-accent-hover transition-colors disabled:opacity-50 disabled:cursor-not-allowed flex items-center gap-2"
+              >
+                {loading ? (
+                  <>
+                    <FiLoader className="w-4 h-4 animate-spin" />
+                    Building...
+                  </>
+                ) : (
+                  <>
+                    <FiSend className="w-4 h-4" />
+                    Generate
+                  </>
                 )}
+              </button>
+            </div>
+            <p className="text-xs text-replit-text-dim mt-2 px-1">
+              Using multi-AI orchestration with 3 free models • Press Enter to generate
+            </p>
+          </div>
+        </div>
+
+        {/* Right Side - Live Preview */}
+        <div className="w-1/2 bg-white flex flex-col">
+          {generatedCode ? (
+            <PreviewPane code={generatedCode} />
+          ) : (
+            <div className="h-full flex items-center justify-center text-gray-400">
+              <div className="text-center">
+                <div className="w-20 h-20 mx-auto mb-4 rounded-full bg-gray-100 flex items-center justify-center">
+                  <FiCode className="w-10 h-10 text-gray-300" />
+                </div>
+                <p className="text-lg font-medium text-gray-500">Preview</p>
+                <p className="text-sm text-gray-400 mt-1">Your generated app will appear here</p>
               </div>
             </div>
           )}
         </div>
       </div>
-
-      {/* AI Prompt Bar - Bottom */}
-      <div className="h-14 bg-replit-sidebar border-t border-replit-border flex items-center px-4 gap-3">
-        <FiCode className="w-5 h-5 text-replit-accent" />
-        <input
-          type="text"
-          value={prompt}
-          onChange={(e) => setPrompt(e.target.value)}
-          placeholder="Describe what you want to build..."
-          className="flex-1 bg-replit-bg border border-replit-border rounded px-4 py-2 text-sm text-replit-text placeholder-replit-text-dim focus:outline-none focus:border-replit-accent"
-          onKeyPress={(e) => e.key === 'Enter' && handleFullStackGenerate()}
-        />
-        <button
-          onClick={handleGenerate}
-          disabled={loading}
-          className="px-4 py-2 bg-replit-bg border border-replit-border rounded text-sm hover:bg-replit-hover transition-colors disabled:opacity-50"
-        >
-          Quick
-        </button>
-        <button
-          onClick={handleFullStackGenerate}
-          disabled={loading}
-          className="px-4 py-2 bg-replit-accent text-white rounded text-sm hover:bg-replit-accent-hover transition-colors disabled:opacity-50 font-medium"
-        >
-          {loading ? 'Generating...' : 'Generate'}
-        </button>
-      </div>
-
-      {/* Template Selector Modal */}
-      <TemplateSelector
-        isOpen={showTemplates}
-        onClose={() => setShowTemplates(false)}
-        onSelectTemplate={(template) => {
-          setShowTemplates(false)
-          setPrompt(`Generate project from template: ${template.name}`)
-          handleFullStackGenerate()
-        }}
-      />
     </div>
   )
 }
