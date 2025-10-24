@@ -13,15 +13,15 @@ DevIgnite AI is a **multi-AI powered full-stack application builder** that enabl
 ## Recent Changes (October 2025)
 
 ### Latest Updates (October 2025)
-1. **Advanced AI Workflow Display** ⭐ NEWEST - Transparent AI thinking with 4 sophisticated components (AIThinkingDisplay, LiveProgressIndicator, LoadingPreview, StatusDashboard)
-2. **Real-time Progress Tracking** ⭐ NEWEST - Watch AI analyze, plan, generate, style, optimize, and finalize in real-time with animated progress indicators
-3. **Immediate Visual Feedback** ⭐ NEWEST - Instant loading animations and status updates (no blank screens while waiting)
-4. **Animated Color Waves Background** - Beautiful flowing gradients (cyan/purple/pink/blue) animating across interface
-5. **Dark/Light Mode Toggle** - Smooth theme switching with persistent preferences
-6. **AI Video/Animation Tab** - Free AI image generation for scenes + links to free video services
-7. **Full AI Automation** - Complete workflow automation: AI analyzes prompts, breaks into steps, executes code + images automatically
+1. **Actual Video Generation** ⭐ NEWEST - Real MP4 videos via Hugging Face + 12-frame animated sequences @ 10 FPS
+2. **Advanced AI Workflow Display** - Transparent AI thinking with 4 sophisticated components (AIThinkingDisplay, LiveProgressIndicator, LoadingPreview, StatusDashboard)
+3. **Real-time Progress Tracking** - Watch AI analyze, plan, generate, style, optimize, and finalize in real-time with animated progress indicators
+4. **Immediate Visual Feedback** - Instant loading animations and status updates (no blank screens while waiting)
+5. **Animated Color Waves Background** - Beautiful flowing gradients (cyan/purple/pink/blue) animating across interface
+6. **Dark/Light Mode Toggle** - Smooth theme switching with persistent preferences
+7. **Full AI Automation** - Complete workflow automation: AI analyzes prompts, breaks into steps, executes code + images + videos automatically
 8. **6-Tab Interface** - Preview, Code, Images, Video, Automation, Files - complete IDE experience
-9. **All Features 100% Functional** - Using only top free AI services (OpenRouter, Pollinations.ai)
+9. **All Features 100% Functional** - Using only top free AI services (OpenRouter, Pollinations.ai, Hugging Face)
 
 ### Major Features Added
 1. **Replit-Inspired Builder Interface** ⭐ NEW - Clean sidebar showing AI thinking process step-by-step
@@ -123,6 +123,19 @@ DevIgnite AI is a **multi-AI powered full-stack application builder** that enabl
    - Triggers n8n workflows via webhook
    - Supports local automation fallback
    - Returns workflow execution results
+
+8. **`/api/generate-video`** - Actual Video Generation ⭐ NEWEST
+   - **Method 1**: Hugging Face text-to-video (real MP4 files with HUGGINGFACE_API_KEY)
+   - **Method 2**: 12-frame animated sequences @ 10 FPS (1.2s smooth loops)
+   - Automatic fallback from HF to Pollinations
+   - Returns video data as base64 or frame URLs
+   - 100% free, graceful error handling
+
+9. **`/api/automate-workflow`** - AI Workflow Automation ⭐ NEW
+   - Uses DeepSeek AI to break down complex requests
+   - Returns structured workflow (code/image/video/data steps)
+   - Automatic execution of each step type
+   - Real-time progress tracking
 
 ### AI Orchestration Layer
 
@@ -230,13 +243,15 @@ Complete Project with Dependencies
 - `NEXT_PUBLIC_SUPABASE_URL` - Supabase project URL
 - `NEXT_PUBLIC_SUPABASE_ANON_KEY` - Supabase anon key
 - `OPENROUTER_API_KEY` - FREE OpenRouter API key (sign up at openrouter.ai)
+- `HUGGINGFACE_API_KEY` - FREE Hugging Face token for real video generation (optional)
 
 **FREE AI Models Used** (Updated October 2025):
 - **Planning**: `deepseek/deepseek-chat-v3-0324:free` on OpenRouter (100% FREE)
 - **Code Generation**: `deepseek/deepseek-chat-v3-0324:free` on OpenRouter (100% FREE)
 - **Validation**: `deepseek/deepseek-r1-distill-llama-70b:free` on OpenRouter (100% FREE)
+- **Video Generation**: `ali-vilab/text-to-video-ms-1.7b` on Hugging Face (100% FREE with token)
 
-**Note**: OpenRouter account is FREE to create, and all models used are FREE - no payment ever required!
+**Note**: All services are FREE to create accounts - no payment ever required! Get free tokens at openrouter.ai and huggingface.co/settings/tokens
 
 ## External Dependencies
 
