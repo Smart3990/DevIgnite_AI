@@ -1,10 +1,16 @@
 import { MultiAIOrchestrator } from '../../lib/multiAIOrchestrator'
 import { createClient } from '@supabase/supabase-js'
 
-const supabase = createClient(
-  process.env.NEXT_PUBLIC_SUPABASE_URL || '',
-  process.env.NEXT_PUBLIC_SUPABASE_ANON_KEY || ''
-)
+// Initialize Supabase only if properly configured
+let supabase = null
+if (process.env.NEXT_PUBLIC_SUPABASE_URL && 
+    process.env.NEXT_PUBLIC_SUPABASE_ANON_KEY &&
+    process.env.NEXT_PUBLIC_SUPABASE_URL.startsWith('http')) {
+  supabase = createClient(
+    process.env.NEXT_PUBLIC_SUPABASE_URL,
+    process.env.NEXT_PUBLIC_SUPABASE_ANON_KEY
+  )
+}
 
 export default async function handler(req, res) {
   if (req.method !== 'POST') {
@@ -52,7 +58,7 @@ export default async function handler(req, res) {
     )
 
     // Save to Supabase if configured
-    if (process.env.NEXT_PUBLIC_SUPABASE_URL && process.env.NEXT_PUBLIC_SUPABASE_ANON_KEY) {
+    if (supabase) {
       try {
         const { data, error } = await supabase
           .from('projects')
