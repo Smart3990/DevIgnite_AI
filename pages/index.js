@@ -103,7 +103,7 @@ export default function Home() {
             transition={{ delay: 0.2 }}
             className="text-xl text-gray-400 mb-8 max-w-2xl mx-auto"
           >
-            Create apps and websites by chatting with AI. Code + Images + Download. All FREE.
+            Create apps and websites by chatting with AI. Code + Images + Videos + Automation. All FREE.
           </motion.p>
           
           {/* CTA Buttons */}

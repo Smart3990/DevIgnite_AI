@@ -2,11 +2,13 @@ import { useState, useEffect } from 'react'
 import dynamic from 'next/dynamic'
 import { motion, AnimatePresence } from 'framer-motion'
 import { useRouter } from 'next/router'
-import { FiSend, FiLoader, FiCheck, FiClock, FiCode, FiArrowLeft, FiZap, FiCpu, FiLayers, FiMonitor, FiImage, FiFolder, FiDownload, FiSettings } from 'react-icons/fi'
+import { FiSend, FiLoader, FiCheck, FiClock, FiCode, FiArrowLeft, FiZap, FiCpu, FiLayers, FiMonitor, FiImage, FiVideo, FiFolder, FiDownload, FiSettings } from 'react-icons/fi'
 
 const PreviewPane = dynamic(() => import('../components/PreviewPane'), { ssr: false })
 const CodeEditor = dynamic(() => import('../components/CodeEditor'), { ssr: false })
 const ImageGenerator = dynamic(() => import('../components/ImageGenerator'), { ssr: false })
+const VideoGenerator = dynamic(() => import('../components/VideoGenerator'), { ssr: false })
+const AutomationWorkflow = dynamic(() => import('../components/AutomationWorkflow'), { ssr: false })
 const FileExplorer = dynamic(() => import('../components/FileExplorer'), { ssr: false })
 
 export default function BuilderPro() {
@@ -17,7 +19,7 @@ export default function BuilderPro() {
   const [projectName, setProjectName] = useState('my-project')
   const [aiSteps, setAiSteps] = useState([])
   const [currentStep, setCurrentStep] = useState(null)
-  const [activeTab, setActiveTab] = useState('preview') // preview, code, images, files
+  const [activeTab, setActiveTab] = useState('preview') // preview, code, images, video, automation, files
   const [projectFiles, setProjectFiles] = useState([])
   const [selectedFile, setSelectedFile] = useState(null)
   const [aiModel, setAiModel] = useState('qwen/qwq-32b:free')
@@ -240,6 +242,8 @@ export default function App() {
     { id: 'preview', label: 'Preview', icon: FiMonitor },
     { id: 'code', label: 'Code', icon: FiCode },
     { id: 'images', label: 'Images', icon: FiImage },
+    { id: 'video', label: 'Video', icon: FiVideo },
+    { id: 'automation', label: 'Automation', icon: FiZap },
     { id: 'files', label: 'Files', icon: FiFolder },
   ]
 
@@ -438,6 +442,10 @@ export default function App() {
 
             {activeTab === 'images' && <ImageGenerator />}
 
+            {activeTab === 'video' && <VideoGenerator />}
+
+            {activeTab === 'automation' && <AutomationWorkflow />}
+
             {activeTab === 'files' && (
               <div className="h-full bg-replit-bg">
                 <FileExplorer 
@@ -483,7 +491,7 @@ export default function App() {
             </button>
           </div>
           <p className="text-xs text-replit-text-dim mt-2 text-center">
-            Free AI • Code + Images + Download • Press Enter to generate
+            Free AI • Code + Images + Videos + Automation • Press Enter to generate
           </p>
         </div>
       </div>
