@@ -144,9 +144,9 @@ export default function VideoGenerator() {
             <div className="mt-3 p-3 bg-purple-500/10 border border-purple-500/30 rounded-lg">
               <p className="text-xs text-purple-300 mb-1 font-medium">✨ How It Works</p>
               <p className="text-xs text-replit-text-dim leading-relaxed">
-                <strong>Method 1:</strong> Try Hugging Face text-to-video model (actual MP4)<br/>
-                <strong>Method 2:</strong> Generate 8-frame animated sequence (smooth loop)<br/>
-                All 100% free, no API keys required
+                <strong>Method 1:</strong> Hugging Face text-to-video (real MP4, add HUGGINGFACE_API_KEY)<br/>
+                <strong>Method 2:</strong> 12-frame animated sequence @ 10 FPS (1.2s smooth loop)<br/>
+                Get free HF token at <a href="https://huggingface.co/settings/tokens" target="_blank" rel="noopener" className="text-cyan-400 hover:underline">huggingface.co/settings/tokens</a>
               </p>
             </div>
             
@@ -270,8 +270,8 @@ export default function VideoGenerator() {
               <div className="text-xs text-replit-text-dim space-y-2">
                 <p><strong>Prompt:</strong> {prompt}</p>
                 <p><strong>Type:</strong> {
-                  resultType === 'video' ? 'MP4 Video' :
-                  resultType === 'animated-sequence' ? 'Animated Image Sequence (1 sec loop)' :
+                  resultType === 'video' ? 'MP4 Video (Hugging Face)' :
+                  resultType === 'animated-sequence' ? `Animated Image Sequence (${(frames.length / 10).toFixed(1)}s loop @ 10 FPS)` :
                   'Static Image'
                 }</p>
                 <p><strong>Service:</strong> {
