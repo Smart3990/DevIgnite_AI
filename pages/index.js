@@ -1,71 +1,228 @@
+import { useState } from 'react'
+import { useRouter } from 'next/router'
 import { motion } from 'framer-motion'
-import Link from 'next/link'
+import { FiPaperclip, FiGlobe, FiSend, FiMic, FiCode, FiZap, FiLayers } from 'react-icons/fi'
 
 export default function Home() {
-  return (
-    <div className="min-h-screen bg-darkBg flex flex-col items-center justify-center p-4">
-      <motion.div
-        initial={{ opacity: 0, y: 20 }}
-        animate={{ opacity: 1, y: 0 }}
-        transition={{ duration: 0.5 }}
-        className="text-center"
-      >
-        <h1 className="text-6xl font-bold mb-4 bg-gradient-to-r from-neonBlue via-neonPurple to-neonCyan bg-clip-text text-transparent">
-          DevIgnite AI
-        </h1>
-        <p className="text-xl text-gray-300 mb-8">
-          Powered by KiyuHub - Build Full-Stack Apps with AI
-        </p>
-        
-        <div className="flex gap-4 justify-center">
-          <Link href="/builder">
-            <motion.button
-              whileHover={{ scale: 1.05 }}
-              whileTap={{ scale: 0.95 }}
-              className="px-8 py-3 bg-gradient-to-r from-neonBlue to-neonPurple rounded-lg font-semibold text-white shadow-lg hover:shadow-neonBlue/50 transition-all"
-            >
-              Launch Builder
-            </motion.button>
-          </Link>
-          
-          <motion.a
-            href="https://github.com"
-            target="_blank"
-            rel="noopener noreferrer"
-            whileHover={{ scale: 1.05 }}
-            whileTap={{ scale: 0.95 }}
-            className="px-8 py-3 border-2 border-neonCyan rounded-lg font-semibold text-neonCyan hover:bg-neonCyan/10 transition-all"
-          >
-            View Docs
-          </motion.a>
-        </div>
+  const [prompt, setPrompt] = useState('')
+  const [loading, setLoading] = useState(false)
+  const router = useRouter()
 
-        <div className="mt-12 grid grid-cols-1 md:grid-cols-3 gap-6 max-w-4xl">
+  const handleGenerate = async () => {
+    if (!prompt.trim() || loading) return
+    
+    setLoading(true)
+    
+    try {
+      const response = await fetch('/api/generate-fullstack', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ prompt })
+      })
+      
+      const data = await response.json()
+      
+      if (data.success && data.project) {
+        // Store project data and navigate to builder
+        sessionStorage.setItem('generatedProject', JSON.stringify(data.project))
+        router.push('/builder')
+      }
+    } catch (error) {
+      console.error('Generation error:', error)
+    } finally {
+      setLoading(false)
+    }
+  }
+
+  return (
+    <div className="min-h-screen bg-gradient-to-b from-gray-900 via-gray-900 to-black text-white">
+      {/* Navigation Bar */}
+      <nav className="fixed top-0 left-0 right-0 z-50 bg-gray-900 bg-opacity-80 backdrop-blur-lg border-b border-gray-800">
+        <div className="max-w-7xl mx-auto px-6 h-16 flex items-center justify-between">
+          <div className="flex items-center gap-8">
+            <div className="flex items-center gap-2">
+              <div className="w-7 h-7 bg-gradient-to-br from-cyan-400 to-blue-500 rounded-lg flex items-center justify-center">
+                <FiZap className="w-4 h-4 text-white" />
+              </div>
+              <span className="text-xl font-bold">DevIgnite</span>
+            </div>
+            <div className="hidden md:flex items-center gap-6 text-sm">
+              <a href="#features" className="text-gray-300 hover:text-white transition-colors">Features</a>
+              <a href="#examples" className="text-gray-300 hover:text-white transition-colors">Examples</a>
+              <a href="#pricing" className="text-gray-300 hover:text-white transition-colors">Pricing</a>
+            </div>
+          </div>
+          <div className="flex items-center gap-3">
+            <button className="px-4 py-2 text-sm text-gray-300 hover:text-white transition-colors">
+              Log in
+            </button>
+            <button className="px-4 py-2 text-sm bg-white text-gray-900 rounded-lg font-medium hover:bg-gray-100 transition-colors">
+              Get started
+            </button>
+          </div>
+        </div>
+      </nav>
+
+      {/* Hero Section */}
+      <div className="pt-32 pb-20 px-6">
+        <div className="max-w-4xl mx-auto text-center">
+          {/* Badge */}
           <motion.div
-            whileHover={{ y: -5 }}
-            className="p-6 bg-gray-800/50 rounded-lg border border-neonBlue/30"
+            initial={{ opacity: 0, y: 20 }}
+            animate={{ opacity: 1, y: 0 }}
+            className="inline-flex items-center gap-2 px-4 py-2 bg-blue-500 bg-opacity-10 border border-blue-500 border-opacity-30 rounded-full text-sm text-blue-400 mb-8"
           >
-            <h3 className="text-xl font-bold text-neonBlue mb-2">AI-Powered</h3>
-            <p className="text-gray-400">Generate code with advanced AI models via OpenRouter</p>
+            <FiLayers className="w-4 h-4" />
+            Introducing Multi-AI Full-Stack Builder
           </motion.div>
-          
-          <motion.div
-            whileHover={{ y: -5 }}
-            className="p-6 bg-gray-800/50 rounded-lg border border-neonPurple/30"
+
+          {/* Main Heading */}
+          <motion.h1
+            initial={{ opacity: 0, y: 20 }}
+            animate={{ opacity: 1, y: 0 }}
+            transition={{ delay: 0.1 }}
+            className="text-5xl md:text-7xl font-bold mb-6 leading-tight"
           >
-            <h3 className="text-xl font-bold text-neonPurple mb-2">Live Preview</h3>
-            <p className="text-gray-400">See your changes instantly with Sandpack integration</p>
+            Build something{' '}
+            <span className="bg-gradient-to-r from-cyan-400 via-blue-500 to-purple-500 bg-clip-text text-transparent">
+              Amazing
+            </span>
+          </motion.h1>
+
+          {/* Subtitle */}
+          <motion.p
+            initial={{ opacity: 0, y: 20 }}
+            animate={{ opacity: 1, y: 0 }}
+            transition={{ delay: 0.2 }}
+            className="text-xl text-gray-400 mb-12 max-w-2xl mx-auto"
+          >
+            Create apps and websites by chatting with AI
+          </motion.p>
+
+          {/* Large Prompt Input */}
+          <motion.div
+            initial={{ opacity: 0, y: 20 }}
+            animate={{ opacity: 1, y: 0 }}
+            transition={{ delay: 0.3 }}
+            className="max-w-3xl mx-auto"
+          >
+            <div className="bg-gray-800 bg-opacity-50 border border-gray-700 rounded-2xl p-2 backdrop-blur-sm hover:border-gray-600 transition-colors">
+              <div className="flex items-start gap-3">
+                <div className="flex-1">
+                  <textarea
+                    value={prompt}
+                    onChange={(e) => setPrompt(e.target.value)}
+                    placeholder="Ask DevIgnite to create..."
+                    className="w-full bg-transparent text-white placeholder-gray-500 resize-none focus:outline-none px-4 py-3 min-h-[60px] max-h-[200px]"
+                    onKeyPress={(e) => {
+                      if (e.key === 'Enter' && !e.shiftKey) {
+                        e.preventDefault()
+                        handleGenerate()
+                      }
+                    }}
+                    disabled={loading}
+                  />
+                  <div className="flex items-center gap-3 px-4 pb-2">
+                    <button className="flex items-center gap-2 text-sm text-gray-400 hover:text-gray-300 transition-colors">
+                      <FiPaperclip className="w-4 h-4" />
+                      Attach
+                    </button>
+                    <button className="flex items-center gap-2 text-sm text-gray-400 hover:text-gray-300 transition-colors">
+                      <FiGlobe className="w-4 h-4" />
+                      Public
+                    </button>
+                  </div>
+                </div>
+                <div className="flex flex-col gap-2">
+                  <button className="p-3 text-gray-400 hover:text-gray-300 transition-colors">
+                    <FiMic className="w-5 h-5" />
+                  </button>
+                  <button
+                    onClick={handleGenerate}
+                    disabled={!prompt.trim() || loading}
+                    className="p-3 bg-gradient-to-r from-cyan-500 to-blue-500 text-white rounded-xl hover:from-cyan-600 hover:to-blue-600 transition-all disabled:opacity-50 disabled:cursor-not-allowed"
+                  >
+                    {loading ? (
+                      <div className="w-5 h-5 border-2 border-white border-t-transparent rounded-full animate-spin" />
+                    ) : (
+                      <FiSend className="w-5 h-5" />
+                    )}
+                  </button>
+                </div>
+              </div>
+            </div>
+            <p className="text-sm text-gray-500 mt-3 text-left px-2">
+              Using multi-AI orchestration with 3 free models • Press Enter to generate
+            </p>
           </motion.div>
-          
+
+          {/* Example Prompts */}
           <motion.div
-            whileHover={{ y: -5 }}
-            className="p-6 bg-gray-800/50 rounded-lg border border-neonCyan/30"
+            initial={{ opacity: 0, y: 20 }}
+            animate={{ opacity: 1, y: 0 }}
+            transition={{ delay: 0.4 }}
+            className="mt-12 flex flex-wrap justify-center gap-3"
           >
-            <h3 className="text-xl font-bold text-neonCyan mb-2">Cloud Storage</h3>
-            <p className="text-gray-400">Save your projects securely with Supabase</p>
+            {[
+              'Build a todo app with React',
+              'Create a landing page for a SaaS',
+              'Make a calculator app',
+              'Build a weather dashboard'
+            ].map((example, index) => (
+              <button
+                key={index}
+                onClick={() => setPrompt(example)}
+                className="px-4 py-2 bg-gray-800 bg-opacity-50 border border-gray-700 rounded-lg text-sm text-gray-300 hover:bg-gray-700 hover:border-gray-600 transition-all"
+              >
+                {example}
+              </button>
+            ))}
           </motion.div>
         </div>
-      </motion.div>
+      </div>
+
+      {/* Features Section */}
+      <div className="py-20 px-6 border-t border-gray-800">
+        <div className="max-w-6xl mx-auto">
+          <h2 className="text-3xl font-bold text-center mb-12">Powered by AI</h2>
+          <div className="grid md:grid-cols-3 gap-8">
+            <div className="p-6 bg-gray-800 bg-opacity-30 border border-gray-700 rounded-xl">
+              <div className="w-12 h-12 bg-gradient-to-br from-cyan-500 to-blue-500 rounded-lg flex items-center justify-center mb-4">
+                <FiZap className="w-6 h-6 text-white" />
+              </div>
+              <h3 className="text-xl font-semibold mb-2">Multi-AI Orchestration</h3>
+              <p className="text-gray-400">
+                3 specialized AI models work together: Planning AI, Code Generation AI, and Validation AI
+              </p>
+            </div>
+            <div className="p-6 bg-gray-800 bg-opacity-30 border border-gray-700 rounded-xl">
+              <div className="w-12 h-12 bg-gradient-to-br from-purple-500 to-pink-500 rounded-lg flex items-center justify-center mb-4">
+                <FiCode className="w-6 h-6 text-white" />
+              </div>
+              <h3 className="text-xl font-semibold mb-2">Production-Ready Code</h3>
+              <p className="text-gray-400">
+                Generate complete, working applications with clean code and best practices
+              </p>
+            </div>
+            <div className="p-6 bg-gray-800 bg-opacity-30 border border-gray-700 rounded-xl">
+              <div className="w-12 h-12 bg-gradient-to-br from-green-500 to-emerald-500 rounded-lg flex items-center justify-center mb-4">
+                <FiLayers className="w-6 h-6 text-white" />
+              </div>
+              <h3 className="text-xl font-semibold mb-2">100% Free</h3>
+              <p className="text-gray-400">
+                All AI models are completely free - no credit card required, ever
+              </p>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      {/* Footer */}
+      <footer className="py-8 px-6 border-t border-gray-800">
+        <div className="max-w-6xl mx-auto text-center text-gray-500 text-sm">
+          <p>Built with ❤️ using free AI models • DevIgnite AI 2024</p>
+        </div>
+      </footer>
     </div>
   )
 }

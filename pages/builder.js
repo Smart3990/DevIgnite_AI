@@ -1,17 +1,32 @@
-import { useState } from 'react'
+import { useState, useEffect } from 'react'
 import dynamic from 'next/dynamic'
 import { motion, AnimatePresence } from 'framer-motion'
-import Link from 'next/link'
-import { FiSend, FiLoader, FiCheck, FiAlertCircle, FiCode } from 'react-icons/fi'
+import { useRouter } from 'next/router'
+import { FiSend, FiLoader, FiCheck, FiAlertCircle, FiCode, FiArrowLeft } from 'react-icons/fi'
 
 const PreviewPane = dynamic(() => import('../components/PreviewPane'), { ssr: false })
 
 export default function Builder() {
+  const router = useRouter()
   const [messages, setMessages] = useState([])
   const [prompt, setPrompt] = useState('')
   const [loading, setLoading] = useState(false)
   const [generatedCode, setGeneratedCode] = useState('')
   const [projectName, setProjectName] = useState('my-project')
+
+  // Load project from sessionStorage if it exists
+  useEffect(() => {
+    const storedProject = sessionStorage.getItem('generatedProject')
+    if (storedProject) {
+      const project = JSON.parse(storedProject)
+      const mainFile = project.files.find(f => f.path === 'App.js') || project.files[0]
+      setGeneratedCode(mainFile.content)
+      setProjectName(project.name.toLowerCase().replace(/\s+/g, '-'))
+      addMessage(`✨ Generated ${project.files.length} files successfully!`, 'ai', 'success')
+      addMessage(`Created: ${project.files.map(f => f.path).join(', ')}`, 'ai', 'info')
+      sessionStorage.removeItem('generatedProject')
+    }
+  }, [])
 
   const addMessage = (content, type = 'user', status = null) => {
     setMessages(prev => [...prev, {
@@ -97,10 +112,15 @@ export default function Builder() {
       {/* Simple Top Bar */}
       <div className="h-12 bg-replit-sidebar border-b border-replit-border flex items-center justify-between px-6">
         <div className="flex items-center gap-4">
-          <Link href="/">
-            <div className="font-bold text-lg text-replit-accent cursor-pointer">DevIgnite AI</div>
-          </Link>
-          <span className="text-sm text-replit-text-dim">Full-Stack AI Builder</span>
+          <button
+            onClick={() => router.push('/')}
+            className="flex items-center gap-2 text-replit-text-dim hover:text-replit-text transition-colors"
+          >
+            <FiArrowLeft className="w-4 h-4" />
+            Back
+          </button>
+          <div className="font-bold text-lg text-replit-accent">DevIgnite AI</div>
+          <span className="text-sm text-replit-text-dim">Builder</span>
         </div>
         
         <div className="text-sm text-replit-text-dim">
