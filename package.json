@@ -1,15 +1,23 @@
 {
-  "name": "nodejs",
+  "name": "devignite-ai",
   "version": "1.0.0",
-  "description": "",
-  "main": "index.js",
+  "private": true,
   "scripts": {
-    "test": "echo \"Error: no test specified\" && exit 1"
+    "dev": "next dev -p 5000",
+    "build": "next build",
+    "start": "next start -p 5000"
   },
-  "keywords": [],
-  "author": "",
-  "license": "ISC",
   "dependencies": {
-    "@types/node": "^22.13.11"
+    "next": "14.0.0",
+    "react": "18.2.0",
+    "react-dom": "18.2.0",
+    "tailwindcss": "^3.4.0",
+    "postcss": "^8.4.0",
+    "autoprefixer": "^10.4.0",
+    "framer-motion": "^7.6.0",
+    "@monaco-editor/react": "^4.4.6",
+    "@codesandbox/sandpack-react": "^2.13.0",
+    "@supabase/supabase-js": "^2.11.0",
+    "axios": "^1.4.0"
   }
 }
