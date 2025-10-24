@@ -1,5 +1,5 @@
 import { motion } from 'framer-motion'
-import { FiBrain, FiLayers, FiFileText, FiClock } from 'react-icons/fi'
+import { FiCpu, FiLayers, FiFileText, FiClock } from 'react-icons/fi'
 
 export default function AIThinkingDisplay({ prompt, analysis }) {
   if (!analysis) return null
@@ -15,7 +15,7 @@ export default function AIThinkingDisplay({ prompt, analysis }) {
           animate={{ rotate: [0, 360] }}
           transition={{ duration: 2, repeat: Infinity, ease: "linear" }}
         >
-          <FiBrain className="w-6 h-6 text-cyan-400" />
+          <FiCpu className="w-6 h-6 text-cyan-400" />
         </motion.div>
         <h3 className="text-xl font-bold text-replit-text">🤔 ANALYZING REQUEST</h3>
       </div>
